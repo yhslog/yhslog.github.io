@@ -31,7 +31,8 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 
 - 디자인: 시안 "C · Bold". 강조색 `#FF6B3D`, 제목 Space Grotesk, 본문 Pretendard. 라이트/다크(기기 설정 기본, 선택 기억)
 - 다국어: `/ko/`, `/en/` 접두사. 글은 언어별로 따로 쓰고 번역은 있을 때만 연결
-- 분류: 카테고리 없이 태그만. 첫 화면 고정 태그 `dev`, `til`, `essay`
+- 분류: 카테고리 없이 태그만. 첫 화면 고정 태그 `dev`, `til`, `essay`. 태그는 영문 슬러그, 한국어 표시 이름은 `src/i18n/tags.ts`
+- AI 번역 글: `aiTranslated: true` 면 글 상단에 안내 + 원문 링크. 사람이 다듬은 뒤 지운다
 - 글 하단 순서: 태그 → 시리즈 → 다음 글(왼쪽, 더 최근)/이전 글(오른쪽, 더 오래됨) → 댓글
 - 모바일 목차: 하단 캡슐(현재 섹션 + 진행률) + 원형 맨 위로 버튼. 아래로 스크롤하면 숨김, 위로 올리면 표시
 - OG 이미지: 빌드 시 Satori 로 생성 (`src/lib/og.ts`, `src/pages/og/`). 대표 이미지 없음 → 다크 카드, 있음 → `ogStyle`(overlay 기본 / cover / card, README 표 참고), 그 외 페이지 → 사이트 공통(다크). 줄바꿈은 자동 + `ogTitle` 선택. 미리보기 `/og-preview/`(개발 전용)

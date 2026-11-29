@@ -4,6 +4,7 @@ import Cover from '@/components/Cover.astro';
 import PostGrid from '@/components/PostGrid.astro';
 import { getPosts, postUrl } from '@/lib/posts';
 import { formatDate, joinLabel, useT } from '@/i18n/ui';
+import { tagLabel } from '@/i18n/tags';
 import { LANGS, SITE, SITE_DESCRIPTION, type Lang } from '@/site.config';
 
 export function getStaticPaths() {
@@ -33,7 +34,7 @@ const jsonLd = {
       latest ? (
         <a href={postUrl(latest)} class="featured">
           <div class="featured-cover">
-            <Cover post={latest} size="lg" eager label={joinLabel(t('home.latest'), latest.data.tags[0])} />
+            <Cover post={latest} size="lg" eager label={joinLabel(t('home.latest'), latest.data.tags[0] && tagLabel(latest.data.tags[0], lang))} />
           </div>
           <div class="featured-body">
             <span class="meta">
@@ -57,7 +58,7 @@ const jsonLd = {
         <h2 id="recent-title" class="recent-title">{t('home.recent')}</h2>
         <nav class="chips" aria-label={t('nav.tags')}>
           <a class="chip" href={`/${lang}/`} aria-current="page">{t('home.all')}</a>
-          {SITE.pinnedTags.map((tag) => <a class="chip" href={`/${lang}/tags/${tag}/`}>{tag}</a>)}
+          {SITE.pinnedTags.map((tag) => <a class="chip" href={`/${lang}/tags/${tag}/`}>{tagLabel(tag, lang)}</a>)}
         </nav>
       </div>
       <PostGrid posts={rest} />

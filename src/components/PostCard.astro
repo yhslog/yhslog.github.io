@@ -2,6 +2,7 @@
 import Cover from '@/components/Cover.astro';
 import { postLang, postUrl, type Post } from '@/lib/posts';
 import { formatDate } from '@/i18n/ui';
+import { tagLabel } from '@/i18n/tags';
 
 interface Props {
   post: Post;
@@ -13,7 +14,7 @@ const lang = postLang(post);
 <a class="card" href={postUrl(post)}>
   <Cover post={post} size="sm" />
   <div class="body">
-    {post.data.tags.length > 0 && <span class="tags">{post.data.tags.map((t) => `#${t}`).join(' ')}</span>}
+    {post.data.tags.length > 0 && <span class="tags">{post.data.tags.map((t) => `#${tagLabel(t, lang)}`).join(' ')}</span>}
     <h3 class="title">{post.data.title}</h3>
     <time class="date" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
   </div>

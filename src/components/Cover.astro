@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import type { Post } from '@/lib/posts';
+import { postLang, type Post } from '@/lib/posts';
+import { tagLabel } from '@/i18n/tags';
 
 interface Props {
   post: Post;
@@ -27,7 +28,7 @@ const widths = { sm: 240, md: 720, lg: 1200 };
     />
   ) : (
     <div class:list={['cover', `cover--${size}`, 'cover--auto']} aria-hidden="true">
-      <span class="cover-label">{label ?? tags[0] ?? ''}</span>
+      <span class="cover-label">{label ?? (tags[0] ? tagLabel(tags[0], postLang(post)) : '')}</span>
       <span class="cover-text">{coverText ?? title}</span>
     </div>
   )
