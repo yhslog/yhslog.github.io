@@ -15,6 +15,11 @@ export function postUrl(post: Post): string {
   return `/${postLang(post)}/posts/${postSlug(post)}/`;
 }
 
+/** 이 글의 OG(공유 미리보기) 이미지 경로 */
+export function postOgUrl(post: Post): string {
+  return `/og/${postLang(post)}/${postSlug(post)}.png`;
+}
+
 export function isLang(value: string | undefined): value is Lang {
   return LANGS.includes(value as Lang);
 }

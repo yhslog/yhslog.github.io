@@ -34,5 +34,6 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 - 분류: 카테고리 없이 태그만. 첫 화면 고정 태그 `dev`, `til`, `essay`
 - 글 하단 순서: 태그 → 시리즈 → 다음 글(왼쪽, 더 최근)/이전 글(오른쪽, 더 오래됨) → 댓글
 - 모바일 목차: 하단 캡슐(현재 섹션 + 진행률) + 원형 맨 위로 버튼. 아래로 스크롤하면 숨김, 위로 올리면 표시
+- OG 이미지: 빌드 시 Satori 로 생성 (`src/lib/og.ts`, `src/pages/og/`). 대표 이미지 없음 → 다크 카드, 있음 → `ogStyle`(overlay 기본 / cover / card, README 표 참고), 그 외 페이지 → 사이트 공통(다크). 줄바꿈은 자동 + `ogTitle` 선택. 미리보기 `/og-preview/`(개발 전용)
 - 댓글 giscus(pathname 매핑, Announcements), 통계 Cloudflare Web Analytics (GA 사용 안 함)
 - 비밀 키(쓰기 권한 있는 토큰)는 저장소에 절대 넣지 않는다
