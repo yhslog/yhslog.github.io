@@ -3,7 +3,8 @@
  * Satori 로 SVG 를 만들고 resvg 로 PNG 로 변환한다. 빌드 시점에만 실행된다.
  *
  * - 대표 이미지가 없는 글: 다크 자동 카드 (태그·시리즈 / 제목 / 로고)
- * - 대표 이미지가 있는 글: 이미지 위에 어두운 그라데이션 + 제목
+ * - 대표 이미지가 있는 글: frontmatter ogStyle 에 따라
+ *     overlay(기본) 이미지 위 어두운 그라데이션 + 제목 / cover 이미지 그대로 / card 다크 카드
  * - 글이 아닌 페이지: 사이트 공통 카드
  */
 import { readFile } from 'node:fs/promises';
@@ -127,15 +128,20 @@ function titleBlock(title: string, size: number, maxLines: number, color: string
   );
 }
 
+export type OgStyle = 'overlay' | 'cover' | 'card';
+
 export type PostOgInput = {
   label: string;
   title: string;
-  /** 대표 이미지 원본 파일 경로. 있으면 이미지 위에 제목을 얹는다 */
+  /** 대표 이미지 원본 파일 경로 */
   coverPath?: string;
+  /** 대표 이미지가 있을 때의 방식. 대표 이미지가 없으면 무시하고 다크 카드 */
+  style?: OgStyle;
 };
 
-export async function renderPostOg({ label, title, coverPath }: PostOgInput): Promise<Buffer> {
-  if (coverPath) return renderCoverOg({ label, title, coverPath });
+export async function renderPostOg({ label, title, coverPath, style = 'overlay' }: PostOgInput): Promise<Buffer> {
+  if (coverPath && style === 'cover') return renderCoverOnlyOg(coverPath);
+  if (coverPath && style === 'overlay') return renderCoverOg({ label, title, coverPath });
 
   return render(
     el(
@@ -178,9 +184,32 @@ export async function renderPostOg({ label, title, coverPath }: PostOgInput): Pr
   );
 }
 
-async function renderCoverOg({ label, title, coverPath }: Required<PostOgInput>): Promise<Buffer> {
+/** cover: 대표 이미지를 1200×630 으로 잘라 그대로 사용 */
+function renderCoverOnlyOg(coverPath: string): Promise<Buffer> {
+  return sharp(coverPath).resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover' }).png().toBuffer();
+}
+
+/**
+ * 이미지 아래쪽(제목이 놓이는 영역)의 밝기 0~1.
+ * 밝을수록 그라데이션을 진하게 깔아 흰 제목이 묻히지 않게 한다.
+ */
+async function bottomLuminance(resized: Buffer): Promise<number> {
+  const top = Math.round(OG_HEIGHT * 0.5);
+  const { channels } = await sharp(resized)
+    .extract({ left: 0, top, width: OG_WIDTH, height: OG_HEIGHT - top })
+    .stats();
+  const [r, g, b] = channels.map((c) => c.mean / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+async function renderCoverOg({ label, title, coverPath }: { label: string; title: string; coverPath: string }): Promise<Buffer> {
   const cover = await sharp(coverPath).resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover' }).jpeg({ quality: 85 }).toBuffer();
   const src = `data:image/jpeg;base64,${cover.toString('base64')}`;
+  // 어두운 이미지: 끝 0.72 / 밝은 이미지: 끝 0.92, 시작점도 위로 올린다
+  const lum = await bottomLuminance(cover);
+  const endAlpha = (0.72 + 0.2 * lum).toFixed(2);
+  const midAlpha = (0.25 + 0.35 * lum).toFixed(2);
+  const startAt = Math.round(30 - 15 * lum);
 
   return render(
     el('div', { width: OG_WIDTH, height: OG_HEIGHT, display: 'flex', position: 'relative', background: C.bg }, [
@@ -196,7 +225,7 @@ async function renderCoverOg({ label, title, coverPath }: Required<PostOgInput>)
         top: 0,
         width: OG_WIDTH,
         height: OG_HEIGHT,
-        backgroundImage: 'linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,0.82) 100%)',
+        backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0) ${startAt}%, rgba(0,0,0,${midAlpha}) 60%, rgba(0,0,0,${endAlpha}) 100%)`,
       }),
       el(
         'div',

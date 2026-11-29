@@ -77,7 +77,8 @@ const v = Date.now();
     <h1>OG 이미지 미리보기</h1>
     <p class="hint">
       글의 title / ogTitle 을 고치고 이 페이지를 새로 고치면 바로 반영됩니다. 줄을 직접 나누려면 frontmatter 에
-      <code>ogTitle: "첫 줄\n둘째 줄"</code> 을 넣으세요.
+      <code>ogTitle: "첫 줄\n둘째 줄"</code> 을 넣으세요. 대표 이미지가 있는 글은 <code>ogStyle</code>
+      (overlay · cover · card)로 방식을 고를 수 있습니다.
     </p>
 
     <h2>사이트 공통 (글이 아닌 페이지)</h2>
@@ -113,7 +114,7 @@ const v = Date.now();
                       {p.data.draft && <span class="draft">[초안] </span>}
                       {p.data.title}
                     </strong>
-                    <span>{p.data.cover ? '대표 이미지' : '자동 카드'}</span>
+                    <span>{p.data.cover ? `대표 이미지 · ogStyle: ${p.data.ogStyle}` : '다크 카드'}</span>
                   </figcaption>
                 </figure>
               ))}

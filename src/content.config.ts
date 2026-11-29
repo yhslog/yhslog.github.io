@@ -39,6 +39,13 @@ const posts = defineCollection({
        * 줄을 직접 나누려면 큰따옴표 안에 \n 을 넣는다. 예: "Astro로 블로그 만들기 ①\n왜 Astro인가"
        */
       ogTitle: z.string().optional(),
+      /**
+       * 대표 이미지가 있을 때 공유 미리보기 이미지를 만드는 방식 (대표 이미지가 없으면 항상 다크 카드)
+       * - overlay (기본): 대표 이미지 아래쪽을 어둡게 깔고 그 위에 제목
+       * - cover: 대표 이미지를 그대로 사용, 제목을 얹지 않음 (이미지 안에 글자·로고가 있을 때)
+       * - card: 대표 이미지를 쓰지 않고 다크 카드 (이미지가 복잡해 제목이 묻힐 때)
+       */
+      ogStyle: z.enum(['overlay', 'cover', 'card']).default('overlay'),
       draft: z.boolean().default(false),
     }),
 });

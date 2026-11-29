@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 export async function GET({ props }: APIContext<{ post: Post; all: Post[] }>) {
   const { post, all } = props;
-  const { tags, series, cover, title, ogTitle } = post.data;
+  const { tags, series, cover, title, ogTitle, ogStyle } = post.data;
 
   let seriesLabel: string | undefined;
   if (series) {
@@ -28,6 +28,7 @@ export async function GET({ props }: APIContext<{ post: Post; all: Post[] }>) {
     label: joinLabel(tags[0]?.toUpperCase(), seriesLabel),
     title: ogTitle ?? title,
     coverPath,
+    style: ogStyle,
   });
   return pngResponse(png);
 }
