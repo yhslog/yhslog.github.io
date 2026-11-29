@@ -1,0 +1,126 @@
+---
+/**
+ * OG 이미지 미리보기 — 개발 서버(pnpm dev)에서만 열리는 페이지: /og-preview/
+ * 배포 빌드 결과물에서는 astro.config.mjs 의 devOnlyPages 통합이 지운다.
+ */
+import { getAllPosts, postLang, postOgUrl, postUrl } from '@/lib/posts';
+import { LANGS } from '@/site.config';
+
+const posts = await getAllPosts();
+// 새로 고칠 때마다 다시 그리도록 쿼리를 붙인다
+const v = Date.now();
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>OG 미리보기 · yhslog</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #f4f5f7;
+        color: #0d0e11;
+        font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 6px;
+      }
+      p.hint {
+        margin: 0 0 28px;
+        color: #50555e;
+        font-size: 14px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 32px 0 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+        gap: 24px;
+      }
+      figure {
+        margin: 0;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1200 / 630;
+        background: #ddd;
+      }
+      figcaption {
+        padding: 10px 14px;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      figcaption span {
+        color: #50555e;
+      }
+      .draft {
+        color: #b4441b;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>OG 이미지 미리보기</h1>
+    <p class="hint">
+      글의 title / ogTitle 을 고치고 이 페이지를 새로 고치면 바로 반영됩니다. 줄을 직접 나누려면 frontmatter 에
+      <code>ogTitle: "첫 줄\n둘째 줄"</code> 을 넣으세요.
+    </p>
+
+    <h2>사이트 공통 (글이 아닌 페이지)</h2>
+    <div class="grid">
+      {
+        LANGS.map((lang) => (
+          <figure>
+            <img src={`/og/site/${lang}.png?v=${v}`} alt={`site ${lang}`} loading="lazy" />
+            <figcaption>
+              <span>/og/site/{lang}.png</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    {
+      LANGS.map((lang) => {
+        const list = posts.filter((p) => postLang(p) === lang);
+        return (
+          <>
+            <h2>
+              글 ({lang}) — {list.length}편
+            </h2>
+            <div class="grid">
+              {list.map((p) => (
+                <figure>
+                  <a href={postUrl(p)}>
+                    <img src={`${postOgUrl(p)}?v=${v}`} alt={p.data.title} loading="lazy" />
+                  </a>
+                  <figcaption>
+                    <strong>
+                      {p.data.draft && <span class="draft">[초안] </span>}
+                      {p.data.title}
+                    </strong>
+                    <span>{p.data.cover ? '대표 이미지' : '자동 카드'}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </>
+        );
+      })
+    }
+  </body>
+</html>

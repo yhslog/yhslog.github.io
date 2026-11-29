@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync, rmSync } from 'node:fs';
 
 const SITE_URL = 'https://yhslog.com';
 
@@ -29,6 +29,19 @@ function postDates() {
 }
 const lastmods = postDates();
 
+/** 개발 서버에서만 쓰는 페이지 (배포 결과물·사이트맵에서 제외) */
+const DEV_ONLY_PAGES = ['/og-preview/'];
+
+/** @type {import('astro').AstroIntegration} */
+const devOnlyPages = {
+  name: 'dev-only-pages',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      for (const page of DEV_ONLY_PAGES) rmSync(new URL(`.${page}`, dir), { recursive: true, force: true });
+    },
+  },
+};
+
 // 도메인을 바꾸면 SITE_URL 과 GitHub 저장소 Settings → Pages → Custom domain 을 함께 바꾼다.
 export default defineConfig({
   site: SITE_URL,
@@ -49,10 +62,14 @@ export default defineConfig({
     },
   },
   integrations: [
+    devOnlyPages,
     mdx(),
     sitemap({
       // 루트(/)는 언어별 첫 화면으로 보내기만 하는 페이지라 제외
-      filter: (page) => new URL(page).pathname !== '/',
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return path !== '/' && !DEV_ONLY_PAGES.includes(path);
+      },
       serialize(item) {
         const lastmod = lastmods.get(item.url);
         return lastmod ? { ...item, lastmod } : item;

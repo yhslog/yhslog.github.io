@@ -34,6 +34,11 @@ const posts = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().optional(),
       coverText: z.string().optional(),
+      /**
+       * 공유 미리보기(OG) 이미지에 쓸 제목. 없으면 title 을 쓴다.
+       * 줄을 직접 나누려면 큰따옴표 안에 \n 을 넣는다. 예: "Astro로 블로그 만들기 ①\n왜 Astro인가"
+       */
+      ogTitle: z.string().optional(),
       draft: z.boolean().default(false),
     }),
 });
