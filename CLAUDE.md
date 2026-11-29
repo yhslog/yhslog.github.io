@@ -27,6 +27,11 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 - `src/lib/posts.ts` — 글 조회·정렬·태그·시리즈 헬퍼 / `src/lib/post-client.ts` — 글 화면 클라이언트 동작
 - `src/styles/global.css` — 디자인 토큰(`:root`, `[data-theme='dark']`)과 본문(.prose) 스타일
 
+## 스킬 · 문서
+
+- `.claude/skills/notion-import/` — Notion 글을 블로그 글로 가져와 draft PR 생성 (검증 → 형식 정리 보고 → 오타·내용 보고 → 비평)
+- `docs/writing-guide.md` — 글쓰기 비평 기준. 글을 비평할 때는 이 문서만 기준으로 하고, 보고만 하며 고치지 않는다
+
 ## 결정된 사항 (바꾸기 전에 사용자와 상의)
 
 - 디자인: 시안 "C · Bold". 강조색 `#FF6B3D`, 제목 Space Grotesk, 본문 Pretendard. 라이트/다크(기기 설정 기본, 선택 기억)

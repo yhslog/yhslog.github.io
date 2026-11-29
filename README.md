@@ -83,8 +83,15 @@ draft: true                    # 선택: true 면 배포에서 제외 (pnpm dev 
 
 ### Notion에서 옮길 때
 
-Notion 페이지 → `⋯` → Export → **Markdown & CSV** 로 내보낸 뒤,
-`.md` 내용을 `index.md` 에 붙이고 이미지 파일을 같은 폴더로 옮겨 경로를 `./파일이름` 으로 고친다.
+Claude Code 에서 `notion-import` 스킬을 쓴다 (`.claude/skills/notion-import/SKILL.md`).
+
+1. Notion "YHSLOG / 연습" 데이터베이스에서 글의 `상태` 를 **발행 준비** 로 바꾼다.
+2. Claude 에게 "노션에서 발행 준비된 글 가져와" (또는 페이지 링크) 라고 요청한다.
+3. Claude 가 속성 검증 → 변환 → 이미지 저장 → 영어 번역 초안 → 빌드 검사 → **draft PR** 을 만들고 보고서를 준다.
+   - 형식 정리는 자동(보고함), 오타·내용은 고치지 않고 보고, 글쓰기 비평은 `docs/writing-guide.md` 기준.
+4. PR 에서 확인하고, 오타 수정 여부를 Claude 에게 알려 준 뒤, `draft: true` 를 지우고 병합한다.
+
+Notion 커넥터를 쓸 수 없는 환경이면 Notion 페이지를 **Markdown & CSV** 로 내보낸 zip 을 주면 된다.
 
 ## 설정 (`src/site.config.ts`)
 
