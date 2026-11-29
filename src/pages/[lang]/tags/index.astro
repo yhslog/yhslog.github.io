@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPosts, getTags } from '@/lib/posts';
 import { useT } from '@/i18n/ui';
+import { tagLabel } from '@/i18n/tags';
 import { LANGS, type Lang } from '@/site.config';
 
 export function getStaticPaths() {
@@ -22,7 +23,7 @@ const translations = Object.fromEntries(LANGS.map((l) => [l, `/${l}/tags/`]));
         tags.map(({ tag, count }) => (
           <li>
             <a class="chip chip--round" href={`/${lang}/tags/${tag}/`}>
-              #{tag} <span class="count">{count}</span>
+              #{tagLabel(tag, lang)} <span class="count">{count}</span>
             </a>
           </li>
         ))

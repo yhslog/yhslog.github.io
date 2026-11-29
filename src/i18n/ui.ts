@@ -28,6 +28,8 @@ export const ui = {
     'post.oldest': '가장 처음 쓴 글입니다',
     'post.navLabel': '다음 글, 이전 글 (작성 시간 순)',
     'post.comments': '댓글',
+    'post.aiNotice': '이 글은 영어 원문을 AI로 번역했으며 아직 충분히 다듬지 않았습니다. 어색한 부분이 있으면 댓글로 알려 주세요.',
+    'post.aiNoticeOriginal': '원문 보기 (English)',
     'post.copy': '복사',
     'post.copied': '복사됨',
     'series.label': 'SERIES',
@@ -67,6 +69,9 @@ export const ui = {
     'post.oldest': 'This is the first post',
     'post.navLabel': 'Newer and older posts',
     'post.comments': 'Comments',
+    'post.aiNotice':
+      "This post was translated from Korean with AI and hasn't been fully reviewed yet. If anything reads awkwardly, please let me know in the comments.",
+    'post.aiNoticeOriginal': 'Read the original (한국어)',
     'post.copy': 'Copy',
     'post.copied': 'Copied',
     'series.label': 'SERIES',

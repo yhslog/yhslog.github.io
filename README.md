@@ -51,9 +51,11 @@ coverText: 왜 Astro인가          # 선택: 자동 커버에 크게 들어갈 
 ogTitle: "Astro로 블로그 만들기 ①\n왜 Astro인가"  # 선택: 공유 미리보기 이미지 제목 (\n 위치에서 줄바꿈)
 ogStyle: overlay               # 선택: 대표 이미지가 있을 때 미리보기 방식 (overlay | cover | card, 아래 표 참고)
 draft: true                    # 선택: true 면 배포에서 제외 (pnpm dev 에서는 보임)
+aiTranslated: true             # 선택: AI 로 번역하고 아직 다듬지 않은 글. 글 상단에 안내와 원문 링크가 나온다. 다듬은 뒤 지운다
 ---
 ```
 
+- 태그는 영문 슬러그로 쓰고, 한국어 화면에 보일 이름은 `src/i18n/tags.ts` 에 적는다 (예: `travel` → `여행`). 적지 않으면 슬러그 그대로 보인다.
 - 본문의 `##`, `###` 제목이 목차(데스크톱 오른쪽 / 모바일 하단 캡슐)에 나온다.
 - 첫 화면 상단 고정 태그는 `src/site.config.ts` 의 `pinnedTags` 에서 바꾼다.
 

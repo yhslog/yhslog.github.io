@@ -47,6 +47,11 @@ const posts = defineCollection({
        */
       ogStyle: z.enum(['overlay', 'cover', 'card']).default('overlay'),
       draft: z.boolean().default(false),
+      /**
+       * AI 로 번역한 뒤 아직 다듬지 않은 글이면 true. 글 상단에 안내(원문 링크 포함)가 나온다.
+       * 번역을 직접 다듬은 뒤에는 이 줄을 지운다.
+       */
+      aiTranslated: z.boolean().default(false),
     }),
 });
 

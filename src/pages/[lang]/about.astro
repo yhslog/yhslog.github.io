@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { LANGS, SITE, type Lang } from '@/site.config';
+import { tagLabel } from '@/i18n/tags';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -77,7 +78,7 @@ const copy = {
         {
           copy.topics.map((tp) => (
             <a class="topic" href={`/${lang}/tags/${tp.tag}/`}>
-              <span class="topic-tag">#{tp.tag}</span>
+              <span class="topic-tag">#{tagLabel(tp.tag, lang)}</span>
               <span class="topic-desc">{tp.desc}</span>
             </a>
           ))

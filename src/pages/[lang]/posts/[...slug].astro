@@ -19,6 +19,7 @@ import {
   type Post,
 } from '@/lib/posts';
 import { formatDate, joinLabel, useT } from '@/i18n/ui';
+import { tagLabel } from '@/i18n/tags';
 import { SITE, type Lang } from '@/site.config';
 
 export async function getStaticPaths() {
@@ -48,7 +49,7 @@ const series = post.data.series ? getSeriesList(langPosts).find((s) => s.id === 
 
 const translations = await getTranslations(post);
 const otherLang = (Object.keys(translations) as Lang[]).find((l) => l !== lang);
-const { title, description, pubDate, updatedDate, tags } = post.data;
+const { title, description, pubDate, updatedDate, tags, aiTranslated } = post.data;
 // 공유 미리보기 이미지: 빌드 때 /og/<lang>/<slug>.png 로 생성된다 (src/pages/og)
 const ogImage = postOgUrl(post);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -81,7 +82,7 @@ const jsonLd = {
   <Fragment slot="head">
     <meta property="article:published_time" content={pubDate.toISOString()} />
     {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
-    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    {tags.map((tag) => <meta property="article:tag" content={tagLabel(tag, lang)} />)}
   </Fragment>
 
   <div class="read-progress" aria-hidden="true"><span></span></div>
@@ -93,7 +94,7 @@ const jsonLd = {
           {
             tags.map((tag) => (
               <a class="tag" href={`/${lang}/tags/${tag}/`}>
-                #{tag}
+                #{tagLabel(tag, lang)}
               </a>
             ))
           }
@@ -108,6 +109,26 @@ const jsonLd = {
             )
           }
         </div>
+        {
+          aiTranslated && (
+            <aside class="ai-notice" role="note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+              </svg>
+              <p>
+                {t('post.aiNotice')}
+                {otherLang && (
+                  <>
+                    {' '}
+                    <a href={translations[otherLang]} hreflang={otherLang}>
+                      {t('post.aiNoticeOriginal')}
+                    </a>
+                  </>
+                )}
+              </p>
+            </aside>
+          )
+        }
         <h1 class="title">{title}</h1>
         <p class="meta">
           <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
@@ -128,7 +149,7 @@ const jsonLd = {
           post={post}
           size="md"
           eager
-          label={series ? joinLabel(tags[0], `${series.title} ${post.data.series!.order}/${series.posts.length}`) : undefined}
+          label={series ? joinLabel(tags[0] && tagLabel(tags[0], lang), `${series.title} ${post.data.series!.order}/${series.posts.length}`) : undefined}
         />
       </header>
 
@@ -142,7 +163,7 @@ const jsonLd = {
             <div class="foot-tags">
               {tags.map((tag) => (
                 <a class="chip chip--round" href={`/${lang}/tags/${tag}/`}>
-                  #{tag}
+                  #{tagLabel(tag, lang)}
                 </a>
               ))}
             </div>
@@ -225,6 +246,30 @@ const jsonLd = {
   }
   .other-lang:hover {
     color: var(--text);
+  }
+  .ai-notice {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--tint);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .ai-notice svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--accent-text);
+  }
+  .ai-notice p {
+    margin: 0;
+  }
+  .ai-notice a {
+    color: var(--accent-text);
+    font-weight: 700;
+    text-underline-offset: 3px;
   }
   .title {
     margin: 0;

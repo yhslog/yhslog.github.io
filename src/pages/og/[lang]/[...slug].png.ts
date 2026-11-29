@@ -2,6 +2,7 @@ import type { APIContext } from 'astro';
 import { getAllPosts, getSeriesList, postLang, postSlug, type Post } from '@/lib/posts';
 import { pngResponse, renderPostOg } from '@/lib/og';
 import { joinLabel } from '@/i18n/ui';
+import { tagLabel } from '@/i18n/tags';
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
@@ -25,7 +26,7 @@ export async function GET({ props }: APIContext<{ post: Post; all: Post[] }>) {
   const coverPath = cover ? (cover as unknown as { fsPath?: string }).fsPath : undefined;
 
   const png = await renderPostOg({
-    label: joinLabel(tags[0]?.toUpperCase(), seriesLabel),
+    label: joinLabel(tags[0] && tagLabel(tags[0], postLang(post)).toUpperCase(), seriesLabel),
     title: ogTitle ?? title,
     coverPath,
     style: ogStyle,
