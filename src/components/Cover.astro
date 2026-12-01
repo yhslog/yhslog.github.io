@@ -45,6 +45,10 @@ const widths = { sm: 240, md: 720, lg: 1200 };
     object-fit: cover;
     background: var(--surface);
   }
+  /* 크기별 여백(padding)은 자동 커버의 글자용. 대표 이미지에는 적용하지 않는다 */
+  .cover.cover--image {
+    padding: 0;
+  }
   .cover--auto {
     flex-direction: column;
     justify-content: space-between;
