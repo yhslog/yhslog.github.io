@@ -56,7 +56,7 @@ function ProductDeliveryStepDescription({ deliveryStatus }: Props) {
     return ""
   }, [deliveryStatus])
 
-  return <Button className={buttonColor} onClick={() => onShowSteps(deliveryStatus)}{DELIVERY_STATUS[deliveryStatus]}</Button>
+  return <Button className={buttonColor} onClick={() => onShowSteps(deliveryStatus)}>{DELIVERY_STATUS[deliveryStatus]}</Button>
 }
 
 function AdditionalDescription({ deliveryStatus }: Props) {
@@ -65,7 +65,7 @@ function AdditionalDescription({ deliveryStatus }: Props) {
 }
 ```
 
-코드가 반복되고 있는 것 같지 않지만, `deliveryStatus를 확인해야 한다` 라는 부분이 반복된다. 이 코드를 유지보수하기 쉬운가라고 할 때 분명히 아니라고 할 수 있다. 예를 들어 `교환 접수` 라는 상태가 추가된다고 생각해 보자. 그러면 우리는 요구 사항에 맞춰 `ProductButtons` 부터 `AdditionalDescription` 까지 돌아다니면서 if/else 문을 추가해 주어야 한다. 그리고 새로운 상태가 추가될 때마다 `ProductButtons`와 `AdditionalDescription` 컴포넌트의 if/else는 길어질 것이다.
+코드가 반복되고 있는 것 같지 않지만, `deliveryStatus를 확인해야 한다` 라는 부분이 반복된다. 이 코드를 유지보수하기 쉬운가라고 할 때 분명히 아니라고 할 수 있다. 예를 들어 `교환 접수` 라는 상태가 추가된다고 생각해 보자. 그러면 우리는 요구 사항에 맞춰 `ProductCardButtons` 부터 `AdditionalDescription` 까지 돌아다니면서 if/else 문을 추가해 주어야 한다. 그리고 새로운 상태가 추가될 때마다 `ProductCardButtons`와 `AdditionalDescription` 컴포넌트의 if/else는 길어질 것이다.
 
 ## 더 재사용할 수 있게 리팩터링
 
@@ -87,8 +87,8 @@ switch(deliveryStatus) {
     return new ProductCardBuilder()
       .setTitle()...
       .setStatusButtonColor('primary')
-      .setButtons(new Composite(new ConfirmOrder(), new RefundOrder())
-      .setAdditionalDescription(new Description('You must report any issues with the product within 3 days of receipt')
+      .setButtons(new Composite(new ConfirmOrder(), new RefundOrder()))
+      .setAdditionalDescription(new Description('You must report any issues with the product within 3 days of receipt'))
       .build()
     ....
 }
@@ -125,8 +125,8 @@ switch(deliveryStatus) {
   case 'PREPARE':
     return (
       <ProductCard>
-        <ProductCard.Title>{title}</Product.Title>
-        <ProductCard.DescriptionButton className="secondary">{DELIVERY_STATUS[deliveryStatus]}</ProductCard.DescriptionButton>
+        <ProductCard.Title>{title}</ProductCard.Title>
+        <ProductCard.DescriptionButton>{DELIVERY_STATUS[deliveryStatus]}</ProductCard.DescriptionButton>
         ...
         <ProductCard.Buttons>
           <CancelOrder product={product}/>
@@ -136,18 +136,18 @@ switch(deliveryStatus) {
   case 'DELIVERING':
     return (
       <ProductCard>
-        <ProductCard.Title>{title}</Product.Title>  
-        <ProductCard.DescriptionButton className="secondary">{DELIVERY_STATUS[deliveryStatus]}</ProductCard.DescriptionButton>
+        <ProductCard.Title>{title}</ProductCard.Title>  
+        <ProductCard.DescriptionButton>{DELIVERY_STATUS[deliveryStatus]}</ProductCard.DescriptionButton>
         ...
         <ProductCard.Buttons>
-          <CancelOrder product={product}/>
+          <TrackOrder product={product}/>
         </ProductCard.Buttons>
       </ProductCard>
     )
   case 'DELIVERED':
     return (
       <ProductCard>
-        <ProductCard.Title>{title}</Product.Title>
+        <ProductCard.Title>{title}</ProductCard.Title>
         <ProductCard.DescriptionButton className="primary">{DELIVERY_STATUS[deliveryStatus]}</ProductCard.DescriptionButton> 
           ...
         <ProductCard.Buttons>
@@ -162,7 +162,7 @@ switch(deliveryStatus) {
 }
 ```
 
-`ProductCard.Description` 컴포넌트는 동일하게 사용되지만 요구사항에 따라 `DELIVERED` 상태일 때만 `className`이 `primary`로 지정되었다. 또한 `Footer`도 필요에 따라 추가되었다. 즉, 전체적으로 동일한 UI를 유지하면서 각 상태별로 색상뿐만 아니라 레이아웃을 추가할 수 있는 자유도를 얻었다. 더불어 `props`로 컴포넌트를 넘기는 것보다 더 직관적인 형태를 유지한다. 다만 팩토리 파일의 역할이 `현재 배송 상태에 따라 적절한 상품 카드를 전달한다` 는 것으로 정의한다면, `DELIVERED` 상태에 대한 푸터 문구를 변경하기 위해 이 파일을 수정하는 것은 역할 분담이 잘못되었다고 할 수 있다. 그래서 각 상태는 각기 다른 파일로 만들어 준다.
+`ProductCard.DescriptionButton` 컴포넌트는 동일하게 사용되지만 요구사항에 따라 `DELIVERED` 상태일 때만 `className`이 `primary`로 지정되었다. 또한 `Footer`도 필요에 따라 추가되었다. 즉, 전체적으로 동일한 UI를 유지하면서 각 상태별로 색상뿐만 아니라 레이아웃을 추가할 수 있는 자유도를 얻었다. 더불어 `props`로 컴포넌트를 넘기는 것보다 더 직관적인 형태를 유지한다. 다만 팩토리 파일의 역할이 `현재 배송 상태에 따라 적절한 상품 카드를 전달한다` 는 것으로 정의한다면, `DELIVERED` 상태에 대한 푸터 문구를 변경하기 위해 이 파일을 수정하는 것은 역할 분담이 잘못되었다고 할 수 있다. 그래서 각 상태는 각기 다른 파일로 만들어 준다.
 
 ```tsx
 /* DeliveryStatusProductCardFactory.tsx */
@@ -173,7 +173,7 @@ switch(deliveryStatus) {
   case 'DELIVERING':
     return <DeliveringProductCard product={product} />
   case 'DELIVERED':
-    return <DeliveredProductCard product{product} />
+    return <DeliveredProductCard product={product} />
   case ....
 }
 ```
@@ -185,7 +185,7 @@ switch(deliveryStatus) {
 function DeliveredProductCard({ product }) {
   return (
     <ProductCard>
-      <ProductCard.Title>{title}</Product.Title>
+      <ProductCard.Title>{title}</ProductCard.Title>
       <ProductCard.DescriptionButton className="primary">{DELIVERY_STATUS[deliveryStatus]}</ProductCard.DescriptionButton> 
         ...
       <ProductCard.Buttons>
@@ -203,16 +203,16 @@ function DeliveredProductCard({ product }) {
 
 ---
 
-테스트 코드 작성도 간결해진다. `DeliveryStatusProductCardFactory.tsx` 에서 `PreparedProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 를 목(Mock)으로 만들고 `deliveryStatus`에 따라 작성한 목 컴포넌트가 전달되는지 확인하면 된다.
+테스트 코드 작성도 간결해진다. `DeliveryStatusProductCardFactory.tsx` 에서 `PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 를 목(Mock)으로 만들고 `deliveryStatus`에 따라 작성한 목 컴포넌트가 전달되는지 확인하면 된다.
 
-`PreparedProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 는 `ProductCard`를 목으로 두고 각 상태에 맞는 값이 전달되었는지 확인하면 된다.
+`PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 는 `ProductCard`를 목으로 두고 각 상태에 맞는 값이 전달되었는지 확인하면 된다.
 
 `ProductCard`는 UI에 맞게 표현하고 있는지 확인하는 테스트 코드를 작성하면 된다.
 
 ## 결론
 
-테스트 코드 작성도 간결해진다. `DeliveryStatusProductCardFactory.tsx` 에서 `PreparedProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 를 목(Mock)으로 만들고 `deliveryStatus`에 따라 작성한 목 컴포넌트가 전달되는지 확인하면 된다.
+테스트 코드 작성도 간결해진다. `DeliveryStatusProductCardFactory.tsx` 에서 `PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 를 목(Mock)으로 만들고 `deliveryStatus`에 따라 작성한 목 컴포넌트가 전달되는지 확인하면 된다.
 
-`PreparedProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 는 `ProductCard`를 목으로 두고 각 상태에 맞는 값이 전달되었는지 확인하면 된다.
+`PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 는 `ProductCard`를 목으로 두고 각 상태에 맞는 값이 전달되었는지 확인하면 된다.
 
 `ProductCard`는 UI에 맞게 표현하고 있는지 확인하는 테스트 코드를 작성하면 된다.
