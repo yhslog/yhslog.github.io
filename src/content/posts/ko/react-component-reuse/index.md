@@ -211,8 +211,8 @@ function DeliveredProductCard({ product }) {
 
 ## 결론
 
-테스트 코드 작성도 간결해진다. `DeliveryStatusProductCardFactory.tsx` 에서 `PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 를 목(Mock)으로 만들고 `deliveryStatus`에 따라 작성한 목 컴포넌트가 전달되는지 확인하면 된다.
+이 글에서는 배송 상태에 따라 다르게 그려지는 상품 카드를 예로 들어, 재사용을 바라보는 관점의 차이를 살펴보았다. 그리고 반복되는 배송 상태 분기를 Compound Component 패턴과 팩토리 패턴으로 관리하면 코드의 가독성과 유지보수성을 높일 수 있음을 확인했다.
 
-`PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 는 `ProductCard`를 목으로 두고 각 상태에 맞는 값이 전달되었는지 확인하면 된다.
+또한 상태에 따라 다르게 동작하는 컴포넌트를 설계할 때, 역할을 분명히 나누고 각 상태를 독립된 컴포넌트로 분리해 코드의 확장성을 높일 수 있었다.
 
-`ProductCard`는 UI에 맞게 표현하고 있는지 확인하는 테스트 코드를 작성하면 된다.
+만약 이 구조로도 감당할 수 없는 새 요구사항이 생긴다면 두 팔 벌려 환영하겠다. **"와, 블로그 글을 또 하나 쓸 수 있겠다."**
