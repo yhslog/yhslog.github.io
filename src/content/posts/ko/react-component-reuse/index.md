@@ -118,7 +118,7 @@ switch(deliveryStatus) {
 
 ## Compound Component Pattern 활용하기
 
-더 좋은 방법이 없을까? 대부분의 뛰어난 사람들은 이미 이런 문제를 고민해 왔고 그 결과 디자인 패턴이라는 것이 나왔다. 리액트에서는 이런 상황에서 쓸 수 있는 [Compound Component Pattern](https://medium.com/@vitorbritto/react-design-patterns-compound-component-pattern-ec247f491294#:~:text=Compound%20components%20are%20a%20pattern,state%20and%20handle%20logic%20together.) 이 있다. 이 패턴을 적용해 보자.
+더 좋은 방법이 없을까? 대부분의 뛰어난 사람들은 이미 이런 문제를 고민해 왔고 그 결과 디자인 패턴이라는 것이 나왔다. 리액트에서는 이런 상황에서 쓸 수 있는 [Compound Component Pattern](https://www.freecodecamp.org/news/compound-components-pattern-in-react/) 이 있다. Compound Component는 여러 컴포넌트가 하나의 부모 아래에서 상태를 공유하며 함께 동작하도록 만드는 패턴이다. HTML의 `<select>`와 `<option>`처럼, 부모(`ProductCard`)는 공통 상태와 틀을 맡고, 쓰는 쪽은 `ProductCard.Title`, `ProductCard.Buttons` 같은 자식 컴포넌트 가운데 필요한 것만 골라 원하는 순서로 조립한다. 덕분에 상태마다 다른 구성을 props를 늘리지 않고 표현할 수 있다. 이 패턴을 적용해 보자.
 
 ```tsx
 switch(deliveryStatus) {
