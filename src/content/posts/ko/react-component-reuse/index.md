@@ -31,7 +31,7 @@ draft: true
 
 ## 문제: 흩어진 상태 확인
 
-`Buttons`컴포넌트는 정확히 하나의 컴포넌트이며, 여기에서는 `status`가 `props`로 전달되었다. 이 `props`에 따라 `Buttons`가 각기 다른 역할을 하도록 정의되어 있었다.
+`ProductCardButtons`는 하나의 컴포넌트로, `deliveryStatus`를 `props`로 받는다. 그리고 이 값에 따라 각기 다른 버튼을 보여 준다.
 
 ```tsx
 function ProductCardButtons({ deliveryStatus }: { deliveryStatus: DeliveryStatus }) {
@@ -42,7 +42,7 @@ function ProductCardButtons({ deliveryStatus }: { deliveryStatus: DeliveryStatus
 }
 ```
 
-하나의 함수를 재사용할 수 있다. 만약 이 상품 카드에서 다른 모든 곳이 배송 상태에 따라 동일하지만 버튼만 바뀌는 경우에는 이 코드가 문제없다고 본다. 아마 이 코드를 작성한 분도 처음에는 이 부분만 변경된다고 전달받았을 것이다. 그러나 요구사항은 달라졌고 변경 범위가 확대되었다. 그래서 배송상태에 따라 다른 곳도 수정해주어야 한다.
+상품 카드에서 배송 상태에 따라 버튼만 바뀌고 나머지가 모두 같다면 이 코드는 문제없다고 본다. 아마 이 코드를 작성한 분도 처음에는 이 부분만 변경된다고 전달받았을 것이다. 그러나 요구사항은 달라졌고 변경 범위가 확대되었다. 그래서 배송 상태에 따라 다른 곳도 수정해 주어야 한다.
 
 ```tsx
 interface Props {
@@ -65,7 +65,7 @@ function AdditionalDescription({ deliveryStatus }: Props) {
 }
 ```
 
-코드가 반복되고 있는 것 같지 않지만, `deliveryStatus를 확인해야 한다` 라는 부분이 반복된다. 이 코드를 유지보수하기 쉬운가라고 할 때 분명히 아니라고 할 수 있다. 예를 들어 `교환 접수` 라는 상태가 추가된다고 생각해 보자. 그러면 우리는 요구 사항에 맞춰 `ProductCardButtons` 부터 `AdditionalDescription` 까지 돌아다니면서 if/else 문을 추가해 주어야 한다. 그리고 새로운 상태가 추가될 때마다 `ProductCardButtons`와 `AdditionalDescription` 컴포넌트의 if/else는 길어질 것이다.
+코드는 반복되지 않는 것처럼 보이지만, 'deliveryStatus를 확인한다'는 판단이 컴포넌트마다 반복된다. 이 코드는 유지보수하기 쉬울까? 나는 아니라고 본다. 예를 들어 `교환 접수`라는 상태가 추가된다고 생각해 보자. 그러면 우리는 요구사항에 맞춰 `ProductCardButtons`부터 `AdditionalDescription`까지 돌아다니면서 if/else 문을 추가해 주어야 한다. 그리고 새로운 상태가 추가될 때마다 `ProductCardButtons`와 `AdditionalDescription` 컴포넌트의 if/else는 길어질 것이다.
 
 ## 1차 개선: 팩토리로 모으기
 
