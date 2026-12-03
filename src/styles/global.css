@@ -291,6 +291,13 @@ button {
   font-family: inherit;
 }
 
+/* 코드의 합자(ligature) 끄기: === 가 한 기호로 붙어 보이지 않도록 */
+.prose code,
+.prose pre {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;
