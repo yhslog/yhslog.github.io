@@ -6,7 +6,6 @@ tags: [frontend, dev]
 cover: ./cover.png
 coverAlt: Cover image with the word REUSE between two circular arrows
 ogStyle: cover
-draft: true
 aiTranslated: true
 ---
 
