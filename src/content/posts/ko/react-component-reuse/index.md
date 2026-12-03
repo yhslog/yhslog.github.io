@@ -120,7 +120,7 @@ switch(deliveryStatus) {
 
 ## 2차 개선: Compound Component로 조립
 
-더 좋은 방법이 없을까? 대부분의 뛰어난 사람들은 이미 이런 문제를 고민해 왔고 그 결과 디자인 패턴이라는 것이 나왔다. 리액트에서는 이런 상황에서 쓸 수 있는 [Compound Component Pattern](https://www.freecodecamp.org/news/compound-components-pattern-in-react/) 이 있다. Compound Component는 여러 컴포넌트가 하나의 부모 아래에서 상태를 공유하며 함께 동작하도록 만드는 패턴이다. HTML의 `<select>`와 `<option>`처럼, 부모(`ProductCard`)는 공통 상태와 틀을 맡고, 쓰는 쪽은 `ProductCard.Title`, `ProductCard.Buttons` 같은 자식 컴포넌트 가운데 필요한 것만 골라 원하는 순서로 조립한다. 덕분에 상태마다 다른 구성을 props를 늘리지 않고 표현할 수 있다. 이 패턴을 적용해 보자.
+리액트에는 이런 상황에서 쓸 수 있는 [Compound Component Pattern](https://www.freecodecamp.org/news/compound-components-pattern-in-react/)이 있다. Compound Component는 여러 컴포넌트가 하나의 부모 아래에서 상태를 공유하며 함께 동작하도록 만드는 패턴이다. HTML의 `<select>`와 `<option>`처럼, 부모(`ProductCard`)는 공통 상태와 틀을 맡고, 쓰는 쪽은 `ProductCard.Title`, `ProductCard.Buttons` 같은 자식 컴포넌트 가운데 필요한 것만 골라 원하는 순서로 조립한다. 덕분에 상태마다 다른 구성을 props를 늘리지 않고 표현할 수 있다. 이 패턴을 적용해 보자.
 
 ```tsx
 switch(deliveryStatus) {
@@ -164,7 +164,7 @@ switch(deliveryStatus) {
 }
 ```
 
-`ProductCard.DescriptionButton` 컴포넌트는 동일하게 사용되지만 요구사항에 따라 `DELIVERED` 상태일 때만 `className`이 `primary`로 지정되었다. 또한 `Footer`도 필요에 따라 추가되었다. 즉, 전체적으로 동일한 UI를 유지하면서 각 상태별로 색상뿐만 아니라 레이아웃을 추가할 수 있는 자유도를 얻었다. 더불어 `props`로 컴포넌트를 넘기는 것보다 더 직관적인 형태를 유지한다. 다만 팩토리 파일의 역할이 `현재 배송 상태에 따라 적절한 상품 카드를 전달한다` 는 것으로 정의한다면, `DELIVERED` 상태에 대한 푸터 문구를 변경하기 위해 이 파일을 수정하는 것은 역할 분담이 잘못되었다고 할 수 있다. 그래서 각 상태는 각기 다른 파일로 만들어 준다.
+모든 상태에서 같은 `ProductCard.DescriptionButton`을 쓰되, `DELIVERED`일 때만 `className`을 `primary`로 주었다. 또한 `Footer`도 필요한 상태에서만 넣었다. 즉, 전체 UI는 같게 유지하면서도, 상태마다 색상과 레이아웃을 자유롭게 바꿀 수 있게 되었다. 무엇보다 카드가 어떤 조각으로 이루어지는지 JSX만 읽어도 보인다. props로 넘길 때처럼 속성 이름을 따라가며 짐작할 필요가 없다. 다만 팩토리 파일의 역할은 '배송 상태에 맞는 상품 카드를 골라 주는 것'이다. 그런데 `DELIVERED` 상태의 푸터 문구를 바꾸려고 이 파일을 고친다면 역할이 섞인 것이다. 그래서 상태마다 카드를 각기 다른 파일로 나눈다.
 
 ```tsx
 /* DeliveryStatusProductCardFactory.tsx */
@@ -201,15 +201,15 @@ function DeliveredProductCard({ product }) {
 }
 ```
 
-만약 새로운 배송 상태가 정의된다면 팩토리 파일에 새로운 상태에 대한 상품 카드를 정의하면 된다. `배송 완료`에 대한 상품 카드 요구사항이 변경되면 `DeliveredProductCard`파일을 수정하면 된다. 상품 카드에 대한 레이아웃이 변경되면 `ProductCard.tsx`파일을 변경하면 된다.
+만약 새 배송 상태가 생기면 그 상태의 카드 파일을 만들고 팩토리에 연결하면 된다. `배송 완료` 카드의 요구사항이 바뀌면 `DeliveredProductCard` 파일만, 상품 카드 전체의 레이아웃이 바뀌면 `ProductCard.tsx` 파일만 고치면 된다.
 
 ---
 
-테스트 코드 작성도 간결해진다. `DeliveryStatusProductCardFactory.tsx` 에서 `PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 를 목(Mock)으로 만들고 `deliveryStatus`에 따라 작성한 목 컴포넌트가 전달되는지 확인하면 된다.
+테스트 코드도 간결해진다.
 
-`PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard` 는 `ProductCard`를 목으로 두고 각 상태에 맞는 값이 전달되었는지 확인하면 된다.
-
-`ProductCard`는 UI에 맞게 표현하고 있는지 확인하는 테스트 코드를 작성하면 된다.
+- **팩토리**(`DeliveryStatusProductCardFactory.tsx`): 세 카드를 목(Mock)으로 바꾸고, `deliveryStatus`에 따라 알맞은 카드가 그려지는지 확인한다.
+- **상태별 카드**(`PrepareProductCard`, `DeliveringProductCard`, `DeliveredProductCard`): `ProductCard`를 목으로 두고, 각 상태에 맞는 값이 전달되는지 확인한다.
+- **`ProductCard`**: UI가 기획대로 그려지는지 확인한다.
 
 ## 결론
 
