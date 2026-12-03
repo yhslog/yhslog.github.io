@@ -201,7 +201,7 @@ function DeliveredProductCard({ product }) {
 }
 ```
 
-만약 새 배송 상태가 생기면 그 상태의 카드 파일을 만들고 팩토리에 연결하면 된다. `배송 완료` 카드의 요구사항이 바뀌면 `DeliveredProductCard` 파일만, 상품 카드 전체의 레이아웃이 바뀌면 `ProductCard.tsx` 파일만 고치면 된다.
+새 배송 상태가 생기면 그 상태의 카드 파일을 만들고 팩토리에 연결하면 된다. `배송 완료` 카드의 요구사항이 바뀌면 `DeliveredProductCard` 파일만, 상품 카드 전체의 레이아웃이 바뀌면 `ProductCard.tsx` 파일만 고치면 된다.
 
 ---
 
