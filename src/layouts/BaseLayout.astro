@@ -41,6 +41,8 @@ const cfToken = SITE.cloudflareAnalyticsToken;
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.title} (${lang})`} href={`/${lang}/rss.xml`} />
     {
       LANGS.filter((l) => translations[l]).map((l) => (

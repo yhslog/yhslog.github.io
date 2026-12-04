@@ -39,6 +39,7 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 ## 결정된 사항 (바꾸기 전에 사용자와 상의)
 
 - 디자인: 시안 "C · Bold". 강조색 `#FF6B3D`, 제목 Space Grotesk, 본문 Pretendard. 라이트/다크(기기 설정 기본, 선택 기억)
+- 로고: 원본 PNG 를 SVG 로 옮긴 경로(`src/lib/logo.ts`), 바탕은 강조색 `#FF6B3D`. 헤더·About 은 `Logo.astro`, OG 이미지는 `og.ts`, 파비콘(`public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`)은 같은 경로로 만든 정적 파일
 - 다국어: `/ko/`, `/en/` 접두사. 글은 언어별로 따로 쓰고 번역은 있을 때만 연결
 - 분류: 카테고리 없이 태그만. 첫 화면 고정 태그 `dev`, `til`, `essay`. 태그는 영문 슬러그, 한국어 표시 이름은 `src/i18n/tags.ts`
 - AI 번역 글: `aiTranslated: true` 면 글 상단에 안내 + 원문 링크. 사람이 다듬은 뒤 지운다
