@@ -105,6 +105,12 @@ Notion 커넥터를 쓸 수 없는 환경이면 Notion 페이지를 **Markdown &
 
 강조색 등 디자인 토큰은 `src/styles/global.css` 맨 위 `:root` 에 있다.
 
+## AI 도구용 안내 (`/llms.txt`)
+
+`https://yhslog.com/llms.txt` 는 [llms.txt](https://llmstxt.org) 형식의 안내 파일로, 빌드할 때 공개 글의 제목·설명·주소에서 자동으로 만들어진다.
+글을 추가·삭제·수정하면 다음 배포에 저절로 반영되므로 따로 관리하지 않는다 (초안 제외).
+글 설명(`description`)이 그대로 쓰이므로, 설명을 잘 써 두는 것이 곧 llms.txt 의 품질이다.
+
 ## 배포
 
 `main` 에 push 하면 `.github/workflows/deploy.yml` 이 빌드·배포한다.
