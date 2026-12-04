@@ -25,6 +25,7 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 - `src/site.config.ts` — 사이트 설정 (giscus, Cloudflare 토큰, 검색엔진 인증값, 고정 태그). 모두 공개 값
 - `src/i18n/ui.ts` — UI 문구 (ko/en). 화면 문구를 추가하면 두 언어 모두 넣는다
 - `src/lib/posts.ts` — 글 조회·정렬·태그·시리즈 헬퍼 / `src/lib/post-client.ts` — 글 화면 클라이언트 동작
+- `src/pages/llms.txt.ts` — `/llms.txt` (AI 도구용 안내). 빌드 때 글 목록·설명에서 자동 생성되므로 글을 추가·삭제·수정할 때 따로 고치지 않는다. 초안은 제외
 - `src/styles/global.css` — 디자인 토큰(`:root`, `[data-theme='dark']`)과 본문(.prose) 스타일
 
 ## 스킬 · 문서
@@ -44,5 +45,6 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 - 글 하단 순서: 태그 → 시리즈 → 다음 글(왼쪽, 더 최근)/이전 글(오른쪽, 더 오래됨) → 댓글
 - 모바일 목차: 하단 캡슐(현재 섹션 + 진행률) + 원형 맨 위로 버튼. 아래로 스크롤하면 숨김, 위로 올리면 표시
 - OG 이미지: 빌드 시 Satori 로 생성 (`src/lib/og.ts`, `src/pages/og/`). 대표 이미지 없음 → 다크 카드, 있음 → `ogStyle`(overlay 기본 / cover / card, README 표 참고), 그 외 페이지 → 사이트 공통(다크). 줄바꿈은 자동 + `ogTitle` 선택. 미리보기 `/og-preview/`(개발 전용)
+- AI 크롤러: 학습·검색·답변 모두 허용 (`robots.txt` 에 막는 규칙 없음). 개인 서버로 옮겨 비용이 생기면 학습용 크롤러 차단을 다시 검토
 - 댓글 giscus(pathname 매핑, Announcements), 통계 Cloudflare Web Analytics (GA 사용 안 함)
 - 비밀 키(쓰기 권한 있는 토큰)는 저장소에 절대 넣지 않는다
