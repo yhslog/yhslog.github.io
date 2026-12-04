@@ -31,6 +31,8 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 
 - `.claude/skills/notion-import/` — Notion 글을 블로그 글로 가져와 draft PR 생성 (검증 → 형식 정리 보고 → 오타·내용 보고 → 비평)
 - `docs/writing-guide.md` — 글쓰기 비평 기준. 글을 비평할 때는 이 문서만 기준으로 하고, 보고만 하며 고치지 않는다
+  - 글의 `description` 을 쓰거나 고칠 때(Notion 에서 가져올 때, 사용자가 직접 쓸 때 모두)는 H 기준으로 점검하고 글자 수·핵심어 위치를 함께 보고한다
+  - description 을 바꾸면 Notion 원문(`AI 자동 입력`)도 함께 맞춘다
 
 ## 결정된 사항 (바꾸기 전에 사용자와 상의)
 

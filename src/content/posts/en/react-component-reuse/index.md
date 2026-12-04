@@ -1,6 +1,6 @@
 ---
 title: Understanding and Utilizing Reusability in React Components
-description: How to make React components more reusable and easier to maintain.
+description: "Are you reusing code the right way? How I used the Compound Component and Factory patterns to clean up if/else checks repeated across React components."
 pubDate: 2024-11-18
 tags: [frontend, dev]
 cover: ./cover.png
