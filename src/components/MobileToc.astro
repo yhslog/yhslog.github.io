@@ -189,6 +189,13 @@ const hasToc = headings.length > 0;
     font-weight: 700;
   }
 
+  /* 캡슐이 글 끝(댓글·푸터)을 가리지 않도록, 캡슐이 있는 페이지는 아래에 캡슐 높이만큼 여백을 둔다 */
+  @media (max-width: 1023px) {
+    :global(body:has([data-capsule])) {
+      padding-bottom: calc(56px + 20px + 16px + env(safe-area-inset-bottom));
+    }
+  }
+
   @media (min-width: 1024px) {
     .capsule-bar,
     .toc-sheet {

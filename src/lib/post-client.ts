@@ -2,14 +2,14 @@
  * 글 화면의 클라이언트 동작
  * - 읽기 진행률 (데스크톱 헤더 막대 / 모바일 캡슐 채우기)
  * - 현재 섹션 추적 (데스크톱 목차 강조 / 모바일 캡슐 제목 / 시트 강조)
- * - 모바일 캡슐: 아래로 스크롤하면 숨기고 위로 올리면 다시 보임.
- *   본문에 들어서기 전과 글 끝(시리즈·이전/다음 글·댓글 영역)에서는 숨김.
+ * - 모바일 캡슐: 사용자가 직접 아래로 스크롤하면 숨기고 위로 올리면 다시 보임.
+ *   본문에 들어서기 전에는 숨김. 목차로 이동한 뒤에는 사용자가 직접 내릴 때까지 보임.
+ * - 목차 이동: 최대 1초의 부드러운 스크롤(동작 줄이기 설정이면 즉시), 도착한 제목으로 초점 이동
  * - 목차 시트, 맨 위로 버튼, 코드 복사 버튼
  */
 export function initPostPage() {
   const root = document.documentElement;
   const prose = document.querySelector<HTMLElement>('[data-prose]');
-  const end = document.querySelector<HTMLElement>('[data-post-end]');
   const capsule = document.querySelector<HTMLElement>('[data-capsule]');
   const currentLabel = document.querySelector<HTMLElement>('[data-current-section]');
   const sheet = document.querySelector<HTMLDialogElement>('[data-toc-sheet]');
@@ -25,6 +25,8 @@ export function initPostPage() {
 
   let lastY = window.scrollY;
   let capsuleVisible = false;
+  /** 목차·맨 위로 버튼이 일으킨 스크롤 중이면 true (사용자 스크롤과 구분) */
+  let autoScrolling = false;
   let currentId = '';
   let ticking = false;
 
@@ -75,11 +77,11 @@ export function initPostPage() {
     }
     setCurrent(active);
 
-    // 캡슐 표시
+    // 캡슐 표시 (목차 이동 중에는 건드리지 않는다)
+    if (autoScrolling) return;
     const inBody = proseRect.top < vh * 0.5;
-    const atEnd = end ? end.getBoundingClientRect().top < vh : false;
     const delta = y - lastY;
-    if (!inBody || atEnd) setCapsule(false);
+    if (!inBody) setCapsule(false);
     else if (delta > 6) setCapsule(false);
     else if (delta < -6) setCapsule(true);
     if (Math.abs(delta) > 6) lastY = y;
@@ -95,11 +97,79 @@ export function initPostPage() {
   window.addEventListener('resize', onScroll);
   update();
 
+  // ───────── 목차 이동: 최대 1초의 부드러운 스크롤 ─────────
+  const MAX_DURATION = 1000;
+  let frame = 0;
+  const stopAuto = () => {
+    if (!autoScrolling) return;
+    cancelAnimationFrame(frame);
+    autoScrolling = false;
+    lastY = window.scrollY;
+  };
+  // 이동 중 사용자가 직접 스크롤하면 이동을 멈추고 사용자에게 맡긴다
+  for (const type of ['wheel', 'touchstart', 'keydown'] as const) {
+    window.addEventListener(type, stopAuto, { passive: true });
+  }
+
+  const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+  const scrollToY = (targetY: number, onDone?: () => void) => {
+    const startY = window.scrollY;
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    const endY = Math.max(0, Math.min(targetY, maxY));
+    const distance = endY - startY;
+    autoScrolling = true;
+    const finish = () => {
+      autoScrolling = false;
+      lastY = window.scrollY;
+      onScroll();
+      onDone?.();
+    };
+    if (reduceMotion || Math.abs(distance) < 2) {
+      window.scrollTo(0, endY);
+      requestAnimationFrame(finish);
+      return;
+    }
+    // 거리에 비례하되 0.3초 ~ 1초 사이
+    const duration = Math.min(MAX_DURATION, Math.max(300, Math.abs(distance) * 0.4));
+    const start = performance.now();
+    const step = (now: number) => {
+      if (!autoScrolling) return; // 사용자가 끼어듦
+      const t = Math.min(1, (now - start) / duration);
+      window.scrollTo(0, startY + distance * easeInOutCubic(t));
+      if (t < 1) frame = requestAnimationFrame(step);
+      else finish();
+    };
+    frame = requestAnimationFrame(step);
+  };
+
+  const scrollPaddingTop = () => parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+
+  /** 제목으로 이동: 부드럽게 스크롤 → 주소의 #id 갱신 → 제목으로 초점 이동 → 캡슐은 사용자가 내릴 때까지 유지 */
+  const goToHeading = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const y = target.getBoundingClientRect().top + window.scrollY - scrollPaddingTop();
+    setCapsule(true);
+    history.replaceState(null, '', `#${encodeURIComponent(id)}`);
+    scrollToY(y, () => {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+      setCapsule(true);
+    });
+  };
+
+  const onTocClick = (e: MouseEvent, id: string | undefined) => {
+    if (!id || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    goToHeading(id);
+  };
+  for (const a of tocLinks) a.addEventListener('click', (e) => onTocClick(e, a.dataset.tocLink));
+
   // 맨 위로
   for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-back-to-top]')) {
     btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-      document.querySelector<HTMLElement>('#main')?.focus({ preventScroll: true });
+      scrollToY(0, () => document.querySelector<HTMLElement>('#main')?.focus({ preventScroll: true }));
     });
   }
 
@@ -114,7 +184,15 @@ export function initPostPage() {
     sheet.addEventListener('click', (e) => {
       if (e.target === sheet) sheet.close();
     });
-    for (const a of sheetLinks) a.addEventListener('click', () => sheet.close());
+    for (const a of sheetLinks) {
+      a.addEventListener('click', (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        sheet.close();
+        // 시트가 닫힌 뒤(초점이 캡슐로 돌아간 뒤) 이동해야 초점이 제목으로 옮겨진다
+        requestAnimationFrame(() => goToHeading(a.dataset.sheetLink!));
+      });
+    }
     // 시트가 열린 채로 데스크톱 폭이 되면(태블릿 회전 등) CSS로 숨겨진 모달이 페이지를 막으므로 닫는다
     matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
       if (e.matches && sheet.open) sheet.close();
