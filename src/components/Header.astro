@@ -41,7 +41,14 @@ const links = [
       <a class="lang" href={otherHref} hreflang={other} lang={other} title={t('lang.switch')}>
         <span class="sr-only">{t('lang.switch')}: </span>{other.toUpperCase()}
       </a>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label={t('theme.toggle')}>
+      <button
+        class="icon-btn"
+        type="button"
+        data-theme-toggle
+        aria-label={t('theme.toggle')}
+        data-label-to-dark={t('theme.toDark')}
+        data-label-to-light={t('theme.toLight')}
+      >
         <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>
         <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
       </button>
@@ -54,6 +61,14 @@ const links = [
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  // 버튼 이름이 "누르면 무엇이 되는지"를 알리도록 현재 테마에 맞춰 바꾼다
+  const syncToggleLabel = () => {
+    if (!toggle) return;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    toggle.setAttribute('aria-label', (dark ? toggle.dataset.labelToLight : toggle.dataset.labelToDark) ?? '');
+  };
+  syncToggleLabel();
+  document.addEventListener('themechange', syncToggleLabel);
   toggle?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
@@ -65,10 +80,17 @@ const links = [
 
   const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const nav = document.getElementById('site-nav');
-  menuBtn?.addEventListener('click', () => {
-    const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+  const setMenu = (open: boolean, returnFocus = false) => {
+    if (!menuBtn || !nav) return;
     menuBtn.setAttribute('aria-expanded', String(open));
-    nav?.classList.toggle('is-open', open);
+    nav.classList.toggle('is-open', open);
+    // 열면 첫 링크로 초점, 닫으면(Esc) 메뉴 버튼으로 돌아온다
+    if (open) nav.querySelector<HTMLAnchorElement>('a')?.focus();
+    else if (returnFocus) menuBtn.focus();
+  };
+  menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') setMenu(false, true);
   });
 </script>
 

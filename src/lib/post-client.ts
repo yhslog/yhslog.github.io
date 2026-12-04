@@ -199,18 +199,39 @@ export function initPostPage() {
     });
   }
 
+  // 넓은 표는 감싸는 상자에서 가로 스크롤 (표 자체를 block 으로 바꾸면 화면 낭독기가 표 구조를 잃는다)
+  for (const table of prose.querySelectorAll('table')) {
+    if (table.parentElement?.classList.contains('table-scroll')) continue;
+    const box = document.createElement('div');
+    box.className = 'table-scroll';
+    box.tabIndex = 0; // 키보드로도 가로 스크롤
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', root.lang === 'ko' ? '표' : 'Table');
+    table.before(box);
+    box.appendChild(table);
+  }
+
   // 코드 복사 버튼
   const isKo = root.lang === 'ko';
+  // "복사됨" 을 화면 낭독기에도 알리는 영역
+  const live = document.createElement('div');
+  live.className = 'sr-only';
+  live.setAttribute('role', 'status');
+  live.setAttribute('aria-live', 'polite');
+  document.body.appendChild(live);
   for (const pre of prose.querySelectorAll('pre')) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'code-copy';
     btn.textContent = isKo ? '복사' : 'Copy';
+    btn.setAttribute('aria-label', isKo ? '코드 복사' : 'Copy code');
     btn.addEventListener('click', async () => {
       const code = pre.querySelector('code')?.innerText ?? pre.innerText;
       try {
         await navigator.clipboard.writeText(code);
         btn.textContent = isKo ? '복사됨' : 'Copied';
+        live.textContent = '';
+        requestAnimationFrame(() => (live.textContent = isKo ? '코드를 복사했습니다' : 'Code copied'));
         setTimeout(() => (btn.textContent = isKo ? '복사' : 'Copy'), 1500);
       } catch {
         /* 클립보드 권한이 없으면 무시 */

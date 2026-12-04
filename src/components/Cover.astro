@@ -10,9 +10,11 @@ interface Props {
   eager?: boolean;
   /** 자동 커버 상단에 붙일 문구. 기본은 첫 태그 */
   label?: string;
+  /** 글 제목이 함께 있는 링크(카드) 안에서는 장식으로 처리해 대체 글을 중복해 읽지 않게 한다 */
+  decorative?: boolean;
 }
 
-const { post, size, eager = false, label } = Astro.props;
+const { post, size, eager = false, label, decorative = false } = Astro.props;
 const { cover, coverAlt, coverText, title, tags } = post.data;
 const widths = { sm: 240, md: 720, lg: 1200 };
 ---
@@ -22,7 +24,7 @@ const widths = { sm: 240, md: 720, lg: 1200 };
     <Image
       class:list={['cover', `cover--${size}`, 'cover--image']}
       src={cover}
-      alt={coverAlt ?? ''}
+      alt={decorative ? '' : (coverAlt ?? '')}
       width={widths[size]}
       loading={eager ? 'eager' : 'lazy'}
     />

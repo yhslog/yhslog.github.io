@@ -291,6 +291,11 @@ button {
   font-family: inherit;
 }
 
+/* 코드 테마(github-dark)의 주석 색(#6A737D)은 배경과의 대비가 3:1 이라 4.5:1 이상으로 밝힌다 */
+.prose pre span[style*='#6A737D' i] {
+  color: #959da5 !important;
+}
+
 /* 코드의 합자(ligature) 끄기: === 가 한 기호로 붙어 보이지 않도록 */
 .prose code,
 .prose pre {
@@ -302,7 +307,10 @@ button {
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
-  display: block;
+}
+
+/* 넓은 표는 감싸는 상자에서 가로 스크롤 (표 자체를 block 으로 바꾸면 화면 낭독기가 표 구조를 잃는다) */
+.prose .table-scroll {
   overflow-x: auto;
 }
 

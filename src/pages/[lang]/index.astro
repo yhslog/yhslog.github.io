@@ -34,7 +34,7 @@ const jsonLd = {
       latest ? (
         <a href={postUrl(latest)} class="featured">
           <div class="featured-cover">
-            <Cover post={latest} size="lg" eager label={joinLabel(t('home.latest'), latest.data.tags[0] && tagLabel(latest.data.tags[0], lang))} />
+            <Cover post={latest} size="lg" eager decorative label={joinLabel(t('home.latest'), latest.data.tags[0] && tagLabel(latest.data.tags[0], lang))} />
           </div>
           <div class="featured-body">
             <span class="meta">
