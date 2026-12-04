@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Logo from '@/components/Logo.astro';
 import { LANGS, SITE, type Lang } from '@/site.config';
 import { tagLabel } from '@/i18n/tags';
 
@@ -53,7 +54,7 @@ const copy = {
 <BaseLayout lang={lang} title={copy.title} description={copy.intro} translations={translations} nav="about">
   <div class="container about">
     <section class="intro">
-      <div class="avatar" aria-hidden="true">y</div>
+      <div class="avatar"><Logo /></div>
       <h1 class="page-title hello">{copy.hello}</h1>
       <p class="lead">{copy.intro}</p>
       <div class="links">
@@ -119,14 +120,7 @@ const copy = {
     width: 88px;
     height: 88px;
     border-radius: 28px;
-    background: var(--accent);
-    color: var(--on-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-size: 44px;
-    font-weight: 700;
+    overflow: hidden;
   }
   .hello {
     font-size: clamp(32px, 5vw, 48px);

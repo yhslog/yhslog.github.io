@@ -13,6 +13,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import type { Lang } from '@/site.config';
+import { logoSvg } from '@/lib/logo';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -65,24 +66,22 @@ async function render(node: Node): Promise<Buffer> {
 
 const DISPLAY = 'Space Grotesk, Pretendard';
 
+// 로고는 SVG 를 PNG 로 한 번 그려 두고 data URI 로 쓴다 (Satori 안에서 가장 확실하게 그려지는 방식)
+let logoUri: string | undefined;
+async function ensureLogo() {
+  logoUri ??= `data:image/png;base64,${(await sharp(Buffer.from(logoSvg())).resize(600, 600).png().toBuffer()).toString('base64')}`;
+}
+
+function logoMark(size: number, radius: number) {
+  return el('div', { display: 'flex', width: size, height: size, borderRadius: radius, overflow: 'hidden' }, [
+    el('img', { width: size, height: size }, undefined, { src: logoUri, width: size, height: size }),
+  ]);
+}
+
 function logo(color: string, size: 'md' | 'lg' = 'md') {
   const box = size === 'lg' ? 44 : 38;
   return el('div', { display: 'flex', alignItems: 'center', gap: 14, fontFamily: DISPLAY, fontSize: size === 'lg' ? 30 : 26, fontWeight: 700, color }, [
-    el(
-      'div',
-      {
-        width: box,
-        height: box,
-        borderRadius: 12,
-        background: C.accent,
-        color: C.bg,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontSize: box * 0.6,
-      },
-      'y',
-    ),
+    logoMark(box, 12),
     'yhslog',
   ]);
 }
@@ -140,6 +139,7 @@ export type PostOgInput = {
 };
 
 export async function renderPostOg({ label, title, coverPath, style = 'overlay' }: PostOgInput): Promise<Buffer> {
+  await ensureLogo();
   if (coverPath && style === 'cover') return renderCoverOnlyOg(coverPath);
   if (coverPath && style === 'overlay') return renderCoverOg({ label, title, coverPath });
 
@@ -248,6 +248,7 @@ const SITE_COPY: Record<Lang, { headline: string; sub: string }> = {
 };
 
 export async function renderSiteOg(lang: Lang): Promise<Buffer> {
+  await ensureLogo();
   const copy = SITE_COPY[lang];
   return render(
     el(
@@ -266,26 +267,7 @@ export async function renderSiteOg(lang: Lang): Promise<Buffer> {
         overflow: 'hidden',
       },
       [
-        el(
-          'div',
-          {
-            position: 'absolute',
-            right: 80,
-            top: 165,
-            width: 300,
-            height: 300,
-            borderRadius: 84,
-            background: C.accent,
-            color: C.bg,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontFamily: 'Space Grotesk',
-            fontSize: 190,
-            fontWeight: 700,
-          },
-          'y',
-        ),
+        el('div', { position: 'absolute', right: 80, top: 165, display: 'flex' }, [logoMark(300, 84)]),
         el('div', { display: 'flex', fontFamily: 'Space Grotesk', fontSize: 112, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1 }, 'yhslog'),
         el('div', { display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 660 }, [
           el('div', { display: 'flex', fontFamily: 'Pretendard', fontSize: 34, fontWeight: 700, lineHeight: 1.4 }, copy.headline),
