@@ -49,6 +49,7 @@ const translations = Object.fromEntries(
       <h1 class="page-title">#{label}</h1>
       <span class="muted">{posts.length} {lang === 'ko' ? '편' : posts.length === 1 ? 'post' : 'posts'}</span>
     </div>
+    <h2 class="sr-only">{t('list.posts')}</h2>
     <PostGrid posts={posts} />
   </div>
 </BaseLayout>

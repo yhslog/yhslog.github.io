@@ -12,7 +12,7 @@ const lang = postLang(post);
 ---
 
 <a class="card" href={postUrl(post)}>
-  <Cover post={post} size="sm" />
+  <Cover post={post} size="sm" decorative />
   <div class="body">
     {post.data.tags.length > 0 && <span class="tags">{post.data.tags.map((t) => `#${tagLabel(t, lang)}`).join(' ')}</span>}
     <h3 class="title">{post.data.title}</h3>
