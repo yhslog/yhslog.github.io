@@ -63,7 +63,7 @@ Node 판은 `.nvmrc`(26), pnpm 판은 `package.json` 의 `packageManager` 한 �
 - 디자인: 시안 "C · Bold". 강조색 `#FF6B3D`, 제목 Space Grotesk, 본문 Pretendard. 라이트/다크(기기 설정 기본, 선택 기억)
 - 로고: 원본 PNG 를 SVG 로 옮긴 경로(`src/lib/logo.ts`), 바탕은 강조색 `#FF6B3D`. 헤더·About 은 `Logo.astro`, OG 이미지는 `og.ts`, 파비콘(`public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`)은 같은 경로로 만든 정적 파일
 - 다국어: `/ko/`, `/en/` 접두사. 글은 언어별로 따로 쓰고 번역은 있을 때만 연결
-- 분류: 카테고리 없이 태그만. 첫 화면 고정 태그 `dev`, `til`, `essay`. 태그는 영문 슬러그, 한국어 표시 이름은 `src/i18n/tags.ts`
+- 분류: 카테고리 없이 태그만. 첫 화면 고정 태그 `dev`, `essay` (배움을 다루는 고정 태그는 글이 쌓이면 다시 검토). 태그는 영문 슬러그, 한국어 표시 이름은 `src/i18n/tags.ts`
 - AI 번역 글: `aiTranslated: true` 면 글 상단에 안내 + 원문 링크. 사람이 다듬은 뒤 지운다
 - 글 하단 순서: 태그 → 시리즈 → 다음 글(왼쪽, 더 최근)/이전 글(오른쪽, 더 오래됨) → 댓글
 - 모바일 목차: 하단 캡슐(현재 섹션 + 진행률) + 원형 맨 위로 버튼. 아래로 스크롤하면 숨김, 위로 올리면 표시
