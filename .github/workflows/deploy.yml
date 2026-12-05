@@ -1,5 +1,7 @@
 name: Deploy to GitHub Pages
 
+# 액션은 전체 커밋 SHA 로 고정하고 판 번호를 주석으로 단다 (Dependabot 이 함께 올린다)
+
 on:
   push:
     branches: [main]
@@ -19,11 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Node 판은 .nvmrc 한 곳에서 정한다
+      - name: Read Node version
+        id: node
+        run: echo "version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
+      # pnpm 판은 package.json 의 packageManager 를 따른다 (package-manager 입력을 비워 두면 자동 감지)
       - name: Build with Astro
-        uses: withastro/action@v6
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         with:
-          package-manager: pnpm@10.28.0
+          node-version: ${{ steps.node.outputs.version }}
 
   deploy:
     needs: build
@@ -34,4 +41,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

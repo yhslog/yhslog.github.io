@@ -1,0 +1,40 @@
+# Dependabot — 계획: docs/plans/archived/2026-12-05-ci-dependabot.md
+#
+# - 매달 1일·15일 09:00(한국 시각)에 버전 업데이트 PR 을 만든다. 보안 업데이트는 이와 상관없이 수시로 온다.
+# - 공급망 공격 회피: 새 판은 cooldown 기간이 지나야 PR 을 만든다 (pnpm-workspace.yaml 의 설치 유예 7일과 맞춤).
+#   cooldown 은 보안 업데이트에는 적용되지 않는다.
+# - 작은 판(minor·patch)은 생태계별로 한 PR 로 묶고, 큰 판(major)은 패키지마다 따로 받는다.
+# - 병합은 사용자가 검사 결과를 확인하고 직접 한다.
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm 도 npm 으로 지정한다
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 9 1,15 * *"
+      timezone: Asia/Seoul
+    cooldown:
+      default-days: 7
+      semver-patch-days: 7
+      semver-minor-days: 7
+      semver-major-days: 30
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # astro check 가 TypeScript 7 을 지원하지 않는다
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 9 1,15 * *"
+      timezone: Asia/Seoul
+    cooldown:
+      # GitHub Actions 는 판 크기별 cooldown 을 지원하지 않아 모두 7일
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

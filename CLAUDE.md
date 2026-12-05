@@ -11,6 +11,7 @@ yhslog 블로그(https://yhslog.com). Astro 7 정적 사이트, GitHub Actions�
 - `pnpm test:e2e` — e2e (빌드 뒤. Playwright + axe 경고). 미리 설치된 브라우저를 쓰려면 `PW_CHROMIUM_PATH=<chrome 경로>`
 
 pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro check` 가 7 미지원).
+Node 판은 `.nvmrc`(26), pnpm 판은 `package.json` 의 `packageManager` 한 곳에서 정한다 (CI·배포 모두 이것을 읽는다).
 
 ## 브랜치 · PR 규칙
 
@@ -61,3 +62,9 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 - AI 크롤러: 학습·검색·답변 모두 허용 (`robots.txt` 에 막는 규칙 없음). 개인 서버로 옮겨 비용이 생기면 학습용 크롤러 차단을 다시 검토
 - 댓글 giscus(pathname 매핑, Announcements), 통계 Cloudflare Web Analytics (GA 사용 안 함)
 - 비밀 키(쓰기 권한 있는 토큰)는 저장소에 절대 넣지 않는다
+- 의존성·공급망 (`.github/dependabot.yml`, `pnpm-workspace.yaml`):
+  - Dependabot 버전 업데이트는 매달 1일·15일 09:00(한국 시각). 작은 판은 생태계별 한 PR, 큰 판은 따로. TypeScript 큰 판 제외
+  - cooldown: npm patch·minor 7일 / major 30일, GitHub Actions 7일. pnpm `minimumReleaseAge` 7일 — 새 판을 손으로 넣을 때도 7일 지난 판만 쓴다
+  - 보안 업데이트가 7일 안 된 판이라 설치가 막히면 그 패키지만 `minimumReleaseAgeExclude` 에 잠시 넣고, 7일 뒤 뺀다
+  - GitHub Actions 는 전체 커밋 SHA 로 고정하고 판 번호를 주석으로 단다
+  - Dependabot PR 은 사용자가 검사 결과를 보고 직접 병합한다. 예약 작업이 매달 2일·16일에 열린 Dependabot PR 을 살펴 보고한다
