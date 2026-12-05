@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Cover from '@/components/Cover.astro';
 import PostGrid from '@/components/PostGrid.astro';
-import { getPosts, postUrl } from '@/lib/posts';
+import { getPosts, getTags, postUrl } from '@/lib/posts';
 import { formatDate, joinLabel, useT } from '@/i18n/ui';
 import { tagLabel } from '@/i18n/tags';
 import { LANGS, SITE, SITE_DESCRIPTION, type Lang } from '@/site.config';
@@ -15,6 +15,9 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const posts = await getPosts(lang);
 const [latest, ...rest] = posts;
+// 고정 태그 가운데 글이 있는 것만 (글이 없는 태그는 페이지가 없다)
+const usedTags = new Set(getTags(posts).map((x) => x.tag));
+const pinnedTags = SITE.pinnedTags.filter((tag) => usedTags.has(tag));
 const translations = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`]));
 const description = SITE_DESCRIPTION[lang];
 const jsonLd = {
@@ -58,7 +61,7 @@ const jsonLd = {
         <h2 id="recent-title" class="recent-title">{t('home.recent')}</h2>
         <nav class="chips" aria-label={t('nav.tags')}>
           <a class="chip" href={`/${lang}/`} aria-current="page">{t('home.all')}</a>
-          {SITE.pinnedTags.map((tag) => <a class="chip" href={`/${lang}/tags/${tag}/`}>{tagLabel(tag, lang)}</a>)}
+          {pinnedTags.map((tag) => <a class="chip" href={`/${lang}/tags/${tag}/`}>{tagLabel(tag, lang)}</a>)}
         </nav>
       </div>
       <PostGrid posts={rest} />

@@ -19,3 +19,7 @@ pnpm-debug.log*
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# test output
+test-results/
+playwright-report/
