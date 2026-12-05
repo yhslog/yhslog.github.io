@@ -5,7 +5,7 @@
  * - HTML·XML·텍스트: 매번 바뀌는 값(/_astro/ 파일 이름의 해시)을 같은 값으로 바꾼 뒤 비교
  * - OG 이미지 등 그 밖의 파일: 바이트 비교 (바뀐 개수만)
  * - /_astro/ 아래(JS·CSS·글꼴·최적화 이미지): 이름에 해시가 붙어 매번 달라지므로 비교하지 않는다 (동작은 e2e 가 본다)
- * GITHUB_STEP_SUMMARY 가 있으면 작업 요약에, 없으면 화면에 쓴다.
+ * 결과는 화면(기록)에 늘 쓰고, GITHUB_STEP_SUMMARY 가 있으면 작업 요약에도 쓴다.
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -102,5 +102,6 @@ for (const f of changedText.slice(0, MAX_FILES_WITH_DIFF)) {
 if (changedText.length > MAX_FILES_WITH_DIFF) out.push(`차이는 처음 ${MAX_FILES_WITH_DIFF}개 파일만 보였습니다.`, '');
 
 const text = out.join('\n');
+// 기록(log)에도 늘 찍는다: 작업 요약은 API 로 읽을 수 없어, 기록이 있어야 나중에 점검(예약 작업 등)할 수 있다
+console.log(text);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + '\n');
-else console.log(text);
