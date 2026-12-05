@@ -1,11 +1,11 @@
 # PR 검사 장치와 Dependabot 도입
 
-## 상태: 진행 중
+## 상태: 완료
 
 ## 단계
 
 - [x] PR ① 검사 장치 (#17) — PR 검사 워크플로, 글 검사 스크립트, e2e(+axe 경고), 빌드 결과 차분 비교
-- [ ] PR ② Dependabot · 공급망 설정 — `dependabot.yml`, cooldown, pnpm 설치 유예, Actions SHA 고정, Node 판 고정 ← 마지막 단계 (이 PR 에서 이 문서를 `archived/` 로 옮긴다)
+- [x] PR ② Dependabot · 공급망 설정 (#18) — `dependabot.yml`, cooldown, pnpm 설치 유예, Actions SHA 고정, Node 판 고정 ← 마지막 단계 (이 PR 에서 이 문서를 `archived/` 로 옮긴다)
 
 ## 배경
 
@@ -194,4 +194,9 @@
 | 글 검사: Markdown `![]()` 의 빈 대체 글은 실패, `<img alt="">` 는 통과 | 장식용 그림은 일부러 HTML 로 빈 대체 글을 쓰게 해 실수와 구분한다 (I-1) |
 | description 상한 초과는 실패 (한국어 110자·영어 170자), 하한 미만은 경고 | "권장"은 매번 판단해야 하지만 실패 기준은 판단할 일이 없다. 쓸 때(Notion 스킬) 바로 걸린다. 검색 결과는 어차피 약 80자·155자에서 잘리므로 상한을 조금만 늘리고, 설명은 공유 미리보기·RSS 등에도 쓰여 약간 긴 것은 괜찮다. 짧은 설명은 손해일 뿐 깨지지는 않아 경고 |
 | 테스트 도구 판: `@playwright/test` 1.65.1 | 1.65.2 는 나온 지 7일이 안 되어(2026-12-01) 설치 유예 원칙에 따라 한 판 아래로 |
+| GitHub Actions cooldown 은 판 크기 구분 없이 7일 | Dependabot 이 Actions 에는 판 크기별 cooldown 을 지원하지 않는다 (default-days 만). 큰 판은 묶음에서 빠져 따로 오므로 PR 에서 살핀다 |
+| Actions 판: 7일 지난 최신 판으로 고정 (setup-node 는 v7.2.0 대신 v7.1.0) | v7.2.0 은 2026-12-01 커밋이라 7일이 안 됨. 설치 유예 원칙을 손으로 고정할 때도 지킨다 |
+| `pnpm-workspace.yaml` 에 `minimumReleaseAge` | 파일만 두어도 `--frozen-lockfile` 설치·`pnpm add` 가 그대로 되는 것을 시험으로 확인. 7일 안 된 판(`@playwright/test@1.65.2`)은 거부됨 |
+| Node 26 | 26.13.1 로 설치·빌드(astro check 0/0)·OG 이미지 생성(sharp, resvg 네이티브 모듈)·글 검사·e2e 23개 통과를 확인. `.nvmrc` 는 `26` 으로 두어 26.x 최신 수정판을 받는다 |
+| 배포의 pnpm 판 입력 삭제 | `withastro/action` 은 입력이 없으면 `packageManager` 를 읽는다 (action.yml 확인). Node 판은 `.nvmrc` 를 읽어 넘긴다 (기본값은 24) |
 | PR 을 ①·② 로 나눔 | 검사 장치가 먼저 있어야 Dependabot PR 을 믿을 수 있고, 범위가 커서 나눠 보는 것이 검토하기 쉽다 |

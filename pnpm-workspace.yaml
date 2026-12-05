@@ -1,0 +1,6 @@
+# pnpm 설정 (이 저장소는 패키지 하나뿐이라 packages 는 두지 않는다)
+
+# 공급망 공격 회피: 올라온 지 7일(10080분)이 지나지 않은 판은 설치하지 않는다 (하위 의존성 포함).
+# Dependabot cooldown(.github/dependabot.yml, 7일 이상)과 맞춘다.
+# 보안 업데이트처럼 꼭 받아야 하는 새 판은 그 패키지만 minimumReleaseAgeExclude 에 잠시 넣고, 7일이 지나면 뺀다.
+minimumReleaseAge: 10080

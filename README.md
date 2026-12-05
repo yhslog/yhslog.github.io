@@ -13,7 +13,7 @@ pnpm build     # 타입 검사(astro check) + 빌드 → dist/
 pnpm preview   # 빌드 결과 미리보기
 ```
 
-Node 22 이상, pnpm 10.
+Node 26(`.nvmrc`), pnpm 10(`package.json` 의 `packageManager`). 올라온 지 7일이 안 된 패키지 판은 설치되지 않는다(`pnpm-workspace.yaml` 의 `minimumReleaseAge`).
 
 ## 글 쓰기
 
