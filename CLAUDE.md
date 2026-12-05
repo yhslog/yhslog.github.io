@@ -7,6 +7,8 @@ yhslog 블로그(https://yhslog.com). Astro 7 정적 사이트, GitHub Actions�
 - `pnpm dev` — 개발 서버 (초안 `draft: true` 도 보임)
 - `pnpm build` — `astro check` + 빌드. 커밋 전 오류 0 / 경고 0 확인
 - `pnpm preview` — 빌드 결과 미리보기
+- `pnpm check:posts [글 파일...]` — 글 검사 (빌드 뒤. 인자가 없으면 origin/main 대비 바뀐 글, `--all` 은 전체)
+- `pnpm test:e2e` — e2e (빌드 뒤. Playwright + axe 경고). 미리 설치된 브라우저를 쓰려면 `PW_CHROMIUM_PATH=<chrome 경로>`
 
 pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro check` 가 7 미지원).
 
@@ -17,6 +19,7 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
   **작업 중인 브랜치에 커밋할지, 새 브랜치를 만들지** 사용자에게 먼저 묻는다. 애매하면 묻는다.
 - 글을 포함한 모든 변경은 PR 로 올리고 **squash merge** 한다. `main` 에 직접 커밋하지 않는다.
 - 강제 푸시·히스토리 재작성은 하지 않는다.
+- PR 은 검사(`.github/workflows/ci.yml`)가 통과한 것을 확인한 뒤에 병합한다. e2e 가 불안정하면 건너뛰거나 끄지 말고 테스트를 고친다.
 
 ## 구조
 
@@ -27,6 +30,8 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 - `src/lib/posts.ts` — 글 조회·정렬·태그·시리즈 헬퍼 / `src/lib/post-client.ts` — 글 화면 클라이언트 동작
 - `src/pages/llms.txt.ts` — `/llms.txt` (AI 도구용 안내). 빌드 때 글 목록·설명에서 자동 생성되므로 글을 추가·삭제·수정할 때 따로 고치지 않는다. 초안은 제외
 - `src/styles/global.css` — 디자인 토큰(`:root`, `[data-theme='dark']`)과 본문(.prose) 스타일
+- `.github/workflows/ci.yml` — PR 검사. 종류별로 글: 빌드+글 검사 / 문서: 빌드 / 코드: 빌드+e2e / Dependabot: 빌드+e2e+빌드 결과 차분 비교(보고만)
+- `scripts/check-posts.ts` · `tests/e2e/` · `scripts/diff-build.ts` · `scripts/e2e-summary.ts` — 글 검사, e2e(페이지 목록은 sitemap 에서, 대표 글은 조건으로 고름), 차분 비교, 결과 요약. 요소는 화면 문구 대신 역할·`data-` 속성으로 찾는다
 
 ## 스킬 · 문서
 
@@ -35,6 +40,13 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
   - 글의 `description` 을 쓰거나 고칠 때(Notion 에서 가져올 때, 사용자가 직접 쓸 때 모두)는 H 기준으로 점검하고 글자 수·핵심어 위치를 함께 보고한다
   - description 을 바꾸면 Notion 원문(`AI 자동 입력`)도 함께 맞춘다
   - 글 내용의 접근성(이미지 대체 글, 소제목 단계, 링크 글자 등)은 I 기준으로 글마다 점검한다. 사이트 틀(레이아웃·컴포넌트·색)을 바꿀 때는 axe-core 로 다시 검사한다
+
+## 계획 문서
+
+- 개발 관련 요구가 생기면 먼저 계획 문서를 만들어 보여 주고, `docs/plans/` 에 저장할지 사용자에게 묻는다
+- 파일 이름은 `YYYY-MM-DD-주제.md`. 문서 안에 상태(초안 / 진행 중 / 완료), PR 단계 목록, 결정 기록(정한 것과 까닭)을 둔다
+- 단계 목록의 마지막 PR 에서 상태를 "완료"로 바꾸고 `docs/plans/archived/` 로 옮긴다 (옮기기만 하는 PR 은 만들지 않는다)
+- 완료된 계획을 나중에 고쳐야 하면 다시 꺼내지 않고 새 계획 문서를 만든다
 
 ## 결정된 사항 (바꾸기 전에 사용자와 상의)
 

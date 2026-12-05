@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Logo from '@/components/Logo.astro';
 import { LANGS, SITE, type Lang } from '@/site.config';
 import { tagLabel } from '@/i18n/tags';
+import { getPosts, getTags } from '@/lib/posts';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -10,6 +11,8 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const translations = Object.fromEntries(LANGS.map((l) => [l, `/${l}/about/`]));
+// 글이 있는 태그만 태그 페이지로 링크한다 (글이 없는 태그는 페이지가 없다)
+const usedTags = new Set(getTags(await getPosts(lang)).map((x) => x.tag));
 
 const copy = {
   ko: {
@@ -78,10 +81,17 @@ const copy = {
       <div class="topics">
         {
           copy.topics.map((tp) => (
-            <a class="topic" href={`/${lang}/tags/${tp.tag}/`}>
-              <span class="topic-tag">#{tagLabel(tp.tag, lang)}</span>
-              <span class="topic-desc">{tp.desc}</span>
-            </a>
+            usedTags.has(tp.tag) ? (
+              <a class="topic" href={`/${lang}/tags/${tp.tag}/`}>
+                <span class="topic-tag">#{tagLabel(tp.tag, lang)}</span>
+                <span class="topic-desc">{tp.desc}</span>
+              </a>
+            ) : (
+              <div class="topic">
+                <span class="topic-tag">#{tagLabel(tp.tag, lang)}</span>
+                <span class="topic-desc">{tp.desc}</span>
+              </div>
+            )
           ))
         }
       </div>
