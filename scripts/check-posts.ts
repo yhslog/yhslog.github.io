@@ -21,8 +21,8 @@ const POSTS = join(ROOT, 'src/content/posts');
 const DIST = join(ROOT, 'dist');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-/** writing-guide H-1 */
-const DESC_RANGE = { ko: [60, 100], en: [120, 160] } as const;
+/** writing-guide H-1: 상한을 넘으면 실패, 하한에 못 미치면 경고 */
+const DESC_RANGE = { ko: [60, 110], en: [120, 170] } as const;
 
 type Level = 'error' | 'warn';
 interface Issue {
@@ -143,7 +143,9 @@ for (const file of files) {
   if (desc && (lang === 'ko' || lang === 'en')) {
     const [min, max] = DESC_RANGE[lang];
     const len = [...desc].length;
-    if (len < min || len > max) report(rel, 'warn', `description ${len}자 — ${lang === 'ko' ? '한국어' : '영어'} 권장 ${min}~${max}자 (H-1)`);
+    const name = lang === 'ko' ? '한국어' : '영어';
+    if (len > max) report(rel, 'error', `description ${len}자 — ${name} 최대 ${max}자 (H-1)`);
+    else if (len < min) report(rel, 'warn', `description ${len}자 — ${name} ${min}자 이상 권장 (H-1)`);
   }
 
   // 초안
