@@ -7,6 +7,8 @@ yhslog 블로그(https://yhslog.com). Astro 7 정적 사이트, GitHub Actions�
 - `pnpm dev` — 개발 서버 (초안 `draft: true` 도 보임)
 - `pnpm build` — `astro check` + 빌드. 커밋 전 오류 0 / 경고 0 확인
 - `pnpm preview` — 빌드 결과 미리보기
+- `pnpm check:posts [글 파일...]` — 글 검사 (빌드 뒤. 인자가 없으면 origin/main 대비 바뀐 글, `--all` 은 전체)
+- `pnpm test:e2e` — e2e (빌드 뒤. Playwright + axe 경고). 미리 설치된 브라우저를 쓰려면 `PW_CHROMIUM_PATH=<chrome 경로>`
 
 pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro check` 가 7 미지원).
 
@@ -17,6 +19,7 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
   **작업 중인 브랜치에 커밋할지, 새 브랜치를 만들지** 사용자에게 먼저 묻는다. 애매하면 묻는다.
 - 글을 포함한 모든 변경은 PR 로 올리고 **squash merge** 한다. `main` 에 직접 커밋하지 않는다.
 - 강제 푸시·히스토리 재작성은 하지 않는다.
+- PR 은 검사(`.github/workflows/ci.yml`)가 통과한 것을 확인한 뒤에 병합한다. e2e 가 불안정하면 건너뛰거나 끄지 말고 테스트를 고친다.
 
 ## 구조
 
@@ -27,6 +30,8 @@ pnpm 만 사용한다 (npm/yarn 금지). TypeScript 는 6 버전 유지 (`astro 
 - `src/lib/posts.ts` — 글 조회·정렬·태그·시리즈 헬퍼 / `src/lib/post-client.ts` — 글 화면 클라이언트 동작
 - `src/pages/llms.txt.ts` — `/llms.txt` (AI 도구용 안내). 빌드 때 글 목록·설명에서 자동 생성되므로 글을 추가·삭제·수정할 때 따로 고치지 않는다. 초안은 제외
 - `src/styles/global.css` — 디자인 토큰(`:root`, `[data-theme='dark']`)과 본문(.prose) 스타일
+- `.github/workflows/ci.yml` — PR 검사. 종류별로 글: 빌드+글 검사 / 문서: 빌드 / 코드: 빌드+e2e / Dependabot: 빌드+e2e+빌드 결과 차분 비교(보고만)
+- `scripts/check-posts.ts` · `tests/e2e/` · `scripts/diff-build.ts` · `scripts/e2e-summary.ts` — 글 검사, e2e(페이지 목록은 sitemap 에서, 대표 글은 조건으로 고름), 차분 비교, 결과 요약. 요소는 화면 문구 대신 역할·`data-` 속성으로 찾는다
 
 ## 스킬 · 문서
 
