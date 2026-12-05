@@ -21,7 +21,7 @@ const posts = defineCollection({
       description: z.string(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      /** 영문 소문자 슬러그만 허용 (예: react, til, essay) */
+      /** 영문 소문자 슬러그만 허용 (예: react, dev, essay) */
       tags: z.array(z.string().regex(slug, '태그는 영문 소문자와 하이픈만 사용합니다')).default([]),
       series: z
         .object({

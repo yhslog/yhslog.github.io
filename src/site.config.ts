@@ -6,7 +6,7 @@ export const SITE = {
   title: 'yhslog',
   author: 'yhslog',
   /** 첫 화면 상단에 고정으로 보여 줄 태그 */
-  pinnedTags: ['dev', 'til', 'essay'],
+  pinnedTags: ['dev', 'essay'],
   social: {
     github: 'https://github.com/yhslog',
     /** 예: 'https://www.linkedin.com/in/your-id' — 비워 두면 링크를 숨긴다 */
