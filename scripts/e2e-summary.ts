@@ -3,7 +3,7 @@
  *
  * Playwright 결과(test-results/results.json)와 axe 결과(test-results/axe/*.json)를 읽어
  * 통과·실패·불안정(재시도로 통과)·건너뜀 수, 접근성 위반(경고)을 표로 만든다.
- * GITHUB_STEP_SUMMARY 가 있으면 작업 요약에, 없으면 화면에 쓴다. 종료 코드는 늘 0 (판정은 테스트 단계가 한다).
+ * 결과는 화면(기록)에 늘 쓰고, GITHUB_STEP_SUMMARY 가 있으면 작업 요약에도 쓴다. 종료 코드는 늘 0 (판정은 테스트 단계가 한다).
  */
 import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -72,5 +72,6 @@ else {
 }
 
 const text = out.join('\n');
+// 기록(log)에도 늘 찍는다: 작업 요약은 API 로 읽을 수 없어, 기록이 있어야 나중에 점검(예약 작업 등)할 수 있다
+console.log(text);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + '\n');
-else console.log(text);
