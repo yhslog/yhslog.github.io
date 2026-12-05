@@ -4,7 +4,7 @@
 
 ## 단계
 
-- [ ] PR ① 검사 장치 — PR 검사 워크플로, 글 검사 스크립트, e2e(+axe 경고), 빌드 결과 차분 비교
+- [x] PR ① 검사 장치 (#17) — PR 검사 워크플로, 글 검사 스크립트, e2e(+axe 경고), 빌드 결과 차분 비교
 - [ ] PR ② Dependabot · 공급망 설정 — `dependabot.yml`, cooldown, pnpm 설치 유예, Actions SHA 고정, Node 판 고정 ← 마지막 단계 (이 PR 에서 이 문서를 `archived/` 로 옮긴다)
 
 ## 배경
