@@ -1,5 +1,5 @@
 ---
-title: Automating Release Records with make.com
+title: Automating Release Records with Make.com
 description: "Make.com automatically logs each GitHub release note to a Notion database and Google Calendar, ending missed deploy records and inconsistent formats on our team."
 pubDate: 2024-12-10
 tags: [automation, dev]
