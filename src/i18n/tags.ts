@@ -17,6 +17,7 @@ export const TAG_LABELS: Record<string, Partial<Record<Lang, string>>> = {
   lifestyle: { ko: '라이프스타일' },
   hobby: { ko: '취미' },
   learning: { ko: '학습' },
+  automation: { ko: '자동화' },
 };
 
 export function tagLabel(tag: string, lang: Lang): string {
