@@ -20,6 +20,7 @@ Node 판은 `.nvmrc`(26), pnpm 판은 `package.json` 의 `packageManager` 한 �
   **작업 중인 브랜치에 커밋할지, 새 브랜치를 만들지** 사용자에게 먼저 묻는다. 애매하면 묻는다.
 - 글을 포함한 모든 변경은 PR 로 올리고 **squash merge** 한다. `main` 에 직접 커밋하지 않는다.
 - 강제 푸시·히스토리 재작성은 하지 않는다.
+- PR 본문과 커밋 메시지에 Claude 세션 링크(`https://claude.ai/code/session_…`, `Claude-Session:` 줄)를 넣지 않는다.
 - PR 은 검사(`.github/workflows/ci.yml`)가 통과한 것을 확인한 뒤에 병합한다. e2e 가 불안정하면 건너뛰거나 끄지 말고 테스트를 고친다.
 
 ## 구조
