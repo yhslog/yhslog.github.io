@@ -3,7 +3,7 @@ title: Fixing Missed Release Records with a One-Day Automation
 description: "Release records kept going missing, so I tied logging to the deploy. I weighed a custom build against automation tools and fixed it in a day on Make.com's free plan."
 pubDate: 2024-12-10
 tags: [automation, dev]
-draft: true
+draft: false
 aiTranslated: true
 ---
 
