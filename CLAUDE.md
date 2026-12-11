@@ -40,7 +40,7 @@ Node 판은 `.nvmrc`(26), pnpm 판은 `package.json` 의 `packageManager` 한 �
 - `.claude/skills/notion-import/` — Notion 글을 블로그 글로 가져와 draft PR 생성 (검증 → 형식 정리 보고 → 오타·내용 보고 → 비평)
 - `docs/writing-guide.md` — 글쓰기 비평 기준. 글을 비평할 때는 이 문서만 기준으로 하고, 보고만 하며 고치지 않는다
   - 글의 `description` 을 쓰거나 고칠 때(Notion 에서 가져올 때, 사용자가 직접 쓸 때 모두)는 H 기준으로 점검하고 글자 수·핵심어 위치를 함께 보고한다
-  - description 을 바꾸면 Notion 원문(`AI 자동 입력`)도 함께 맞춘다
+  - Notion 원문에는 description(`excerpt` 속성)과 오타 수정만 맞춘다. 그 밖의 본문 수정은 Notion 에 옮기지 않는다 (가져온 뒤에는 저장소가 원본)
   - 글 내용의 접근성(이미지 대체 글, 소제목 단계, 링크 글자 등)은 I 기준으로 글마다 점검한다. 사이트 틀(레이아웃·컴포넌트·색)을 바꿀 때는 axe-core 로 다시 검사한다
 
 ## 작업 크기와 계획 문서
