@@ -20,13 +20,13 @@ For example, if our Lighthouse score suddenly drops on December 2, or page views
 Because people logged releases by hand, we ran into two problems.
 
 1. **Missing records**: Every so often, a release never made it onto the calendar. The record still existed on GitHub, but when the calendar didn't have it, we had to go dig through GitHub. We logged releases in the calendar to find them quickly by date, yet we ended up searching two places.
-2. **Inconsistent formats**: Each person wrote the event title, description, and time differently. Some put the release details in the title, and sometimes part of the changes was left out of the description. That made the records hard to scan or compare.
+2. **Inconsistent formats**: Each person wrote the event title, description, and time differently. Some put the release details in the title, and some changes were left out of the description. That made the records hard to scan or compare.
 
 ## The cause
 
 Records went missing because logging was a manual step outside the deploy process. After deploying, a frontend developer had to remember to add the release to the calendar as a separate step, and that was easy to forget.
 
-So every time a deploy announcement went up, I replied on Slack with "Please add it to the calendar," or reminded whoever was sitting next to me. As long as logging depended on someone's memory, this would never end. So I decided to attach logging to the deploy process itself.
+So every time a deploy announcement went up, I replied on Slack with "Please add it to the calendar," or reminded whoever was sitting next to me. As long as logging depended on someone's memory, this would never end. That's why I decided to attach logging to the deploy process itself.
 
 ## Choosing a solution
 
