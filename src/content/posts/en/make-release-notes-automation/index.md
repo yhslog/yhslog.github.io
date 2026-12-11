@@ -1,6 +1,6 @@
 ---
 title: Fixing Missed Release Records with a One-Day Automation
-description: "Release records kept going missing, so I tied logging to the deploy. I weighed a custom build against automation tools and fixed it in a day on Make.com's free plan."
+description: "Release records kept slipping, so I wanted a fix no one had to remember. I compared a custom build with automation tools and solved it in a day on Make.com's free plan."
 pubDate: 2024-12-10
 tags: [automation, dev]
 draft: false
@@ -26,11 +26,11 @@ Because people logged releases by hand, we ran into two problems.
 
 Records went missing because logging was a manual step outside the deploy process. After deploying, a frontend developer had to remember to add the release to the calendar as a separate step, and that was easy to forget.
 
-So every time a deploy announcement went up, I replied on Slack with "Please add it to the calendar," or reminded whoever was sitting next to me. As long as logging depended on someone's memory, this would never end. That's why I decided to attach logging to the deploy process itself.
+So every time a deploy announcement went up, I replied on Slack with "Please add it to the calendar," or reminded whoever was sitting next to me. As long as copying what was already in the GitHub release notes onto the calendar depended on someone's memory, this would never end. So I decided that every deploy should land on the calendar on its own.
 
 ## Choosing a solution
 
-There were two ways to attach logging to the deploy process.
+There were two ways to automate it.
 
 - **Call the Google Calendar and Notion APIs directly** (inside the deploy pipeline, or from a separate server)
   - Pros: No dependency on an outside service
@@ -39,9 +39,9 @@ There were two ways to attach logging to the deploy process.
   - Pros: The pipeline only needs a change to call the service
   - Cons: We'd depend on an outside service
 
-I had two criteria. The deploy pipeline had to stay simple so developers other than me could easily change it, and it had to cost nothing. Using an automation service met the first criterion, and among those, [Make.com](https://www.make.com/)'s free plan met the second. As of December 2024, the free plan allowed 2 scenarios and 1,000 operations per month.
+I had two criteria. The deploy pipeline had to stay simple so developers other than me could easily change it, and it had to cost nothing. Using an automation service met the first criterion. Among those services, [Make.com](https://www.make.com/) met the second as well: as of December 2024, its free plan allowed 2 scenarios and 1,000 operations per month.
 
-I changed just one spot in the deploy pipeline (GitHub Actions) so it calls Make.com, and set up everything else in Make.com's editor. It took about a day to build.
+I changed just one spot in the deploy pipeline (GitHub Actions) so it calls Make.com, and set up everything else in Make.com's editor. Including the time to learn Make.com, it took about a day.
 
 ## How it works
 

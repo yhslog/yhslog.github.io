@@ -1,6 +1,6 @@
 ---
 title: 리액트 컴포넌트에서 재사용을 이해하고 활용하기
-description: "재사용, 제대로 하고 있을까? 같은 함수를 쓰는데도 반복되는 if/else를 팩토리 패턴과 컴파운드 컴포넌트(Compound Component) 패턴으로 정리한 과정을 이야기합니다."
+description: "재사용, 제대로 하고 있을까? 같은 함수를 쓰는데도 반복되는 if/else를 팩토리 패턴과 컴파운드 컴포넌트(Compound Component) 패턴으로 정리한 과정을 이야기한다."
 pubDate: 2024-11-18
 tags: [frontend, dev]
 cover: ./cover.png
