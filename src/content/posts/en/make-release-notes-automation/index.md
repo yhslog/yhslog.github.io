@@ -30,7 +30,7 @@ So every time a deploy announcement went up, I replied on Slack with "Please add
 
 ## Choosing a solution
 
-There were two ways to attach logging to the deploy process.
+There were two ways to automate it.
 
 - **Call the Google Calendar and Notion APIs directly** (inside the deploy pipeline, or from a separate server)
   - Pros: No dependency on an outside service
@@ -39,9 +39,9 @@ There were two ways to attach logging to the deploy process.
   - Pros: The pipeline only needs a change to call the service
   - Cons: We'd depend on an outside service
 
-I had two criteria. The deploy pipeline had to stay simple so developers other than me could easily change it, and it had to cost nothing. Using an automation service met the first criterion, and among those, [Make.com](https://www.make.com/)'s free plan met the second. As of December 2024, the free plan allowed 2 scenarios and 1,000 operations per month.
+I had two criteria. The deploy pipeline had to stay simple so developers other than me could easily change it, and it had to cost nothing. Using an automation service met the first criterion. Among those services, [Make.com](https://www.make.com/) met the second as well: as of December 2024, its free plan allowed 2 scenarios and 1,000 operations per month.
 
-I changed just one spot in the deploy pipeline (GitHub Actions) so it calls Make.com, and set up everything else in Make.com's editor. It took about a day to build.
+I changed just one spot in the deploy pipeline (GitHub Actions) so it calls Make.com, and set up everything else in Make.com's editor. Including the time to learn Make.com, it took about a day.
 
 ## How it works
 
