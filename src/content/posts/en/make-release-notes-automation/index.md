@@ -26,7 +26,7 @@ Because people logged releases by hand, we ran into two problems.
 
 Records went missing because logging was a manual step outside the deploy process. After deploying, a frontend developer had to remember to add the release to the calendar as a separate step, and that was easy to forget.
 
-So every time a deploy announcement went up, I replied on Slack with "Please add it to the calendar," or reminded whoever was sitting next to me. As long as logging depended on someone's memory, this would never end. That's why I decided to attach logging to the deploy process itself.
+So every time a deploy announcement went up, I replied on Slack with "Please add it to the calendar," or reminded whoever was sitting next to me. As long as copying what was already in the GitHub release notes onto the calendar depended on someone's memory, this would never end. So I decided that every deploy should land on the calendar on its own.
 
 ## Choosing a solution
 
